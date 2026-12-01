@@ -7,6 +7,45 @@ import { useDemoModal } from "./demo-modal-context";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+// Cloudflare Turnstile (bot protection) — loaded on demand, no extra dependency.
+// The site key is public; the secret stays server-side in TURNSTILE_SECRET_KEY.
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: string | HTMLElement, options: Record<string, unknown>) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
+
+let turnstileScriptPromise: Promise<void> | null = null;
+function loadTurnstileScript(): Promise<void> {
+  if (typeof window === "undefined") return Promise.reject(new Error("no window"));
+  if (window.turnstile) return Promise.resolve();
+  if (turnstileScriptPromise) return turnstileScriptPromise;
+  turnstileScriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector(
+      'script[src*="challenges.cloudflare.com/turnstile"]',
+    );
+    if (existing) {
+      existing.addEventListener("load", () => resolve());
+      existing.addEventListener("error", () => reject(new Error("Turnstile failed to load")));
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Turnstile failed to load"));
+    document.head.appendChild(script);
+  });
+  return turnstileScriptPromise;
+}
+
 type FieldErrors = Partial<Record<"fullName" | "businessName" | "email" | "phone" | "industry", string>>;
 
 const callVolumeOptions = [
@@ -40,6 +79,7 @@ function validate(values: Record<string, string>): FieldErrors {
  * Demo request modal shared by every CTA on the page.
  * - Client-side validation with accessible, per-field error messages
  * - Honeypot spam field (bots fill it; humans never see it)
+ * - Cloudflare Turnstile bot check (invisible); the token is verified server-side
  * - Posts to /api/demo-request; success appears only after email acceptance.
  */
 export function DemoRequestModal() {
@@ -58,11 +98,17 @@ export function DemoRequestModal() {
   const [status, setStatus] = useState<Status>("idle");
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
 
   const handleClose = useCallback(() => {
     // Reset form state on close so every open starts fresh.
     setStatus("idle");
     setErrors({});
+    setSubmitError("");
+    setTurnstileToken("");
     closeDemo();
   }, [closeDemo]);
 
@@ -83,6 +129,40 @@ export function DemoRequestModal() {
     };
   }, [isOpen, handleClose]);
 
+  // Render the Turnstile widget while the modal is open. Managed mode is
+  // invisible to real visitors; it hands us a token for the server to verify.
+  useEffect(() => {
+    if (!isOpen || !turnstileSiteKey) return;
+    let cancelled = false;
+    loadTurnstileScript()
+      .then(() => {
+        if (cancelled || !turnstileContainerRef.current || !window.turnstile) return;
+        if (turnstileWidgetIdRef.current) return;
+        turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+          sitekey: turnstileSiteKey,
+          callback: (token: string) => setTurnstileToken(token),
+          "expired-callback": () => setTurnstileToken(""),
+          "error-callback": () => setTurnstileToken(""),
+        });
+      })
+      .catch(() => {
+        // Token stays empty; the server still applies rate limiting and
+        // domain/pattern blocks, so a failed widget load is not a free pass.
+      });
+    return () => {
+      cancelled = true;
+      if (turnstileWidgetIdRef.current && window.turnstile) {
+        try {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+        } catch {
+          // Widget already gone — nothing to clean up.
+        }
+        turnstileWidgetIdRef.current = null;
+      }
+      setTurnstileToken("");
+    };
+  }, [isOpen, turnstileSiteKey]);
+
   if (!isOpen) return null;
 
   const set = (key: keyof typeof values) => (
@@ -97,6 +177,7 @@ export function DemoRequestModal() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError("");
     const fieldErrors = validate(values);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length > 0) {
@@ -104,12 +185,17 @@ export function DemoRequestModal() {
       document.getElementById("demo-form-errors")?.focus();
       return;
     }
+    if (turnstileSiteKey && !turnstileToken) {
+      setSubmitError("Security check is still running — please wait a moment and try again.");
+      setStatus("error");
+      return;
+    }
     setStatus("submitting");
     try {
       const res = await fetch(demoForm.endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, turnstileToken }),
       });
       const data = (await res.json()) as { ok: boolean; mode?: string; note?: string; errors?: string[] };
       if (!res.ok || !data.ok) {
@@ -215,8 +301,8 @@ export function DemoRequestModal() {
               >
                 <TriangleAlert size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                 <p>
-                  Something went wrong submitting the form. Please check your connection
-                  and try again.
+                  {submitError ||
+                    "Something went wrong submitting the form. Please check your connection and try again."}
                 </p>
               </div>
             )}
@@ -379,6 +465,10 @@ export function DemoRequestModal() {
                   placeholder="Anything we should know before the demo?"
                 />
               </div>
+
+              {turnstileSiteKey ? (
+                <div ref={turnstileContainerRef} className="flex justify-center" />
+              ) : null}
 
               <button
                 type="submit"
