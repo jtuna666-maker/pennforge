@@ -242,7 +242,7 @@ export const industries = [
 // ---------------------------------------------------------------------------
 export const pricing = {
   planName: "PennForge Professional",
-  monthlyPrice: 299,
+  monthlyPrice: 199,
   setupFee: 99,
   overageRate: 0.2,
   includedMinutes: 500,
