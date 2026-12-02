@@ -7,7 +7,7 @@
 
 import { useState } from "react";
 
-const STRIPE_PAYMENT_LINK_HREF = "https://buy.stripe.com/4gM8wO69d9qS7wW797ao801";
+const STRIPE_PAYMENT_LINK_HREF = "https://buy.stripe.com/aFacN4559cD42cC1ONao805";
 
 export default function OnboardingPage() {
   const [values, setValues] = useState({
@@ -82,7 +82,7 @@ export default function OnboardingPage() {
         <p className="mt-3 text-slate-300">
           Thanks — your onboarding details are with Jesse. To start your
           service, complete payment now: $99 one-time setup + your first
-          $299/month.
+          $199/month.
         </p>
         <a
           href={STRIPE_PAYMENT_LINK_HREF}
@@ -90,10 +90,10 @@ export default function OnboardingPage() {
           rel="noopener noreferrer"
           className="mt-6 inline-block rounded-md bg-orange-500 px-6 py-3 font-semibold text-slate-900"
         >
-          Pay $99 setup + $299/month with Stripe
+          Pay $99 setup + $199/month with Stripe
         </a>
         <p className="mt-4 text-sm text-slate-400">
-          PennForge is month-to-month, $299/month, 500 AI minutes included,
+          PennForge is month-to-month, $199/month, 500 AI minutes included,
           $0.20/minute overage. Setup is in 2–3 business days once onboarding
           and payment are complete. Questions? Call Lucy at{" "}
           <a href="tel:+15705299998" className="underline">
@@ -124,7 +124,7 @@ export default function OnboardingPage() {
           <li>Fill in this questionnaire.</li>
           <li>
             After you submit, complete payment for the $99 one-time setup and
-            your first $299/month via Stripe (link on the next screen).
+            your first $199/month via Stripe (link on the next screen).
           </li>
           <li>
             We confirm your details, configure your greeting, business
@@ -136,7 +136,7 @@ export default function OnboardingPage() {
           </li>
         </ol>
         <p className="mt-3">
-          <strong>Price:</strong> $99 one-time setup + $299/month, 500 AI
+          <strong>Price:</strong> $99 one-time setup + $199/month, 500 AI
           minutes included, $0.20/minute overage. Month-to-month, cancel with
           30 days&apos; notice. $99 setup is non-refundable. Unused minutes do
           not roll over.
@@ -296,7 +296,7 @@ export default function OnboardingPage() {
           <label className="mt-4 flex items-start gap-2 text-sm text-slate-300">
             <input type="checkbox" name="termsAck" required className="mt-1" checked={termsAck} onChange={(e) => setTermsAck(e.target.checked)} />
             <span>
-              I understand PennForge is month-to-month, $299/month + $99 setup,
+              I understand PennForge is month-to-month, $199/month + $99 setup,
               500 minutes included, and that Lucy is an AI receptionist who
               provides a written summary — PennForge does not record call audio
               and is not an emergency service. I have read the{" "}
