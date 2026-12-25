@@ -6,6 +6,7 @@
 "use client";
 
 import { useState } from "react";
+import { SubpageHeader } from "@/components/SubpageHeader";
 
 const STRIPE_PAYMENT_LINK_HREF = "https://buy.stripe.com/aFacN4559cD42cC1ONao805";
 
@@ -76,6 +77,7 @@ export default function OnboardingPage() {
   if (status === "success") {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12">
+        <SubpageHeader />
         <h1 className="text-3xl font-bold text-white">
           Details received — one step left
         </h1>
@@ -111,6 +113,7 @@ export default function OnboardingPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
+      <SubpageHeader />
       <h1 className="text-3xl font-bold text-white">Start Onboarding</h1>
       <p className="mt-3 text-slate-300">
         Tell us about your business and how you want calls handled, and
@@ -128,7 +131,7 @@ export default function OnboardingPage() {
           </li>
           <li>
             We confirm your details, configure your greeting, business
-            knowledge, and call routing, and test it with you.
+            knowledge, and how your calls and messages should be handled, and test it with you.
           </li>
           <li>
             You keep your existing number and forward it to your PennForge
@@ -144,8 +147,8 @@ export default function OnboardingPage() {
         <p className="mt-2">
           <strong>What Lucy does:</strong> Answers 24/7, greets callers,
           answers common questions about your business, takes name, number,
-          and need, and sends you a written summary. She identifies as an AI
-          receptionist where required by law. PennForge does not record or
+          and need, and emails you a summary after every call. Where the law
+          requires it, she tells callers she is an AI receptionist. PennForge does not record or
           store call audio. PennForge is not an emergency service — callers
           with emergencies are directed to 911.
         </p>
@@ -246,19 +249,23 @@ export default function OnboardingPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-slate-100">Appointments, transfers &amp; messages</h2>
+          <h2 className="text-xl font-semibold text-slate-100">How you handle appointments, transfers &amp; messages</h2>
           <div className="mt-3 space-y-4">
             <div>
               <label className={labelClass} htmlFor="scheduling">How does scheduling work for you?</label>
+              <p className="mb-1 text-xs text-slate-400">
+                Lucy doesn&apos;t book appointments. She writes down what the
+                caller wants, and you call back to set the time.
+              </p>
               <textarea className={inputClass} id="scheduling" name="scheduling" rows={2} placeholder="e.g. We take appointment requests and confirm by phone, we use [calendar system], we don't book by phone" value={values.scheduling} onChange={set("scheduling")} />
             </div>
             <div>
-              <label className={labelClass} htmlFor="transferRules">Transfer / escalation rules</label>
+              <label className={labelClass} htmlFor="transferRules">When should Lucy pass a call to a real person?</label>
               <textarea className={inputClass} id="transferRules" name="transferRules" rows={2} placeholder="e.g. Transfer urgent leaks / no-heat calls to [name/number], take a message for everything else" value={values.transferRules} onChange={set("transferRules")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="messageDestination">Where should call summaries go? *</label>
-              <input className={inputClass} id="messageDestination" name="messageDestination" required placeholder="Name + phone and/or email for summaries" value={values.messageDestination} onChange={set("messageDestination")} />
+              <input className={inputClass} id="messageDestination" name="messageDestination" required placeholder="Name + email for call summaries" value={values.messageDestination} onChange={set("messageDestination")} />
             </div>
           </div>
         </section>
@@ -298,7 +305,7 @@ export default function OnboardingPage() {
             <span>
               I understand PennForge is month-to-month, $199/month + $99 setup,
               500 minutes included, and that Lucy is an AI receptionist who
-              provides a written summary — PennForge does not record call audio
+              emails you a summary after every call — PennForge does not record call audio
               and is not an emergency service. I have read the{" "}
               <a href="/terms-of-service" className="underline">Terms of Service</a>{" "}
               and{" "}

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { SubpageHeader } from "@/components/SubpageHeader";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — PennForge",
   description:
     "PennForge privacy policy: what information we collect, how we use it, and what choices you have.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicy() {
   return (
     <main className="bg-navy-950">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <SubpageHeader />
         <h1 className="font-display text-4xl font-black tracking-tight text-white">
           PennForge Privacy Policy
         </h1>
@@ -23,7 +26,10 @@ export default function PrivacyPolicy() {
           it, and what choices you have.
         </p>
         <p className="mt-4 leading-relaxed text-slate-300">
-          Contact us: jesse@pennforge.app · (570) 529-9998
+          Contact us:{" "}
+          <a href="mailto:jesse@pennforge.app" className="underline">jesse@pennforge.app</a>{" "}
+          ·{" "}
+          <a href="tel:+15705299998" className="underline">(570) 529-9998</a>
         </p>
 
         <section className="mt-10">

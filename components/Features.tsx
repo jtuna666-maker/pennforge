@@ -1,7 +1,7 @@
 import {
   BellRing,
   BookOpen,
-  CalendarCheck,
+  MessageSquare,
   Megaphone,
   MoonStar,
   PhoneCall,
@@ -16,7 +16,7 @@ import { Reveal } from "./Reveal";
 const iconMap: Record<string, LucideIcon> = {
   PhoneCall,
   UserPlus,
-  CalendarCheck,
+  MessageSquare,
   BookOpen,
   BellRing,
   PhoneForwarded,

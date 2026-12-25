@@ -77,7 +77,7 @@ export function Navbar() {
             onClick={openDemo}
             className="rounded-lg bg-forge-500 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-lg shadow-forge-500/25 transition-all hover:bg-forge-400 hover:shadow-forge-400/30"
           >
-            {ctaLabels.bookDemo}
+            {ctaLabels.requestDemo}
           </button>
         </div>
 
@@ -118,7 +118,7 @@ export function Navbar() {
                 }}
                 className="w-full rounded-lg bg-forge-500 px-5 py-3 text-base font-semibold text-slate-900 shadow-lg shadow-forge-500/25 transition-colors hover:bg-forge-400"
               >
-                {ctaLabels.bookDemo}
+                {ctaLabels.requestDemo}
               </button>
             </li>
           </ul>

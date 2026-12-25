@@ -47,7 +47,7 @@ export function DemoPreview() {
             Want a live demo of Lucy?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-            No scripts, no simulations — call and talk to Lucy herself. She
+            No recordings — you talk to Lucy live. She
             answers around the clock, exactly as she would for your business.
             Ask her anything about PennForge, or leave your details and Jesse
             will personally follow up.
@@ -66,7 +66,7 @@ export function DemoPreview() {
               onClick={openDemo}
               className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10"
             >
-              {ctaLabels.bookFreeDemo}
+              {ctaLabels.requestFreeDemo}
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </button>
           </div>

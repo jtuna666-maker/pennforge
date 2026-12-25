@@ -40,7 +40,7 @@ export function WhyPennForge() {
                 onClick={openDemo}
                 className="group mt-8 inline-flex items-center gap-2 text-base font-semibold text-forge-400 hover:text-forge-300"
               >
-                {ctaLabels.bookFreeDemo}
+                {ctaLabels.requestFreeDemo}
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
               </button>
             </Reveal>

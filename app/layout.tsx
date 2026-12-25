@@ -19,7 +19,7 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const title = "PennForge - AI Receptionist for Contractors | Never Miss Another Call";
+const title = "PennForge | You do your job. We handle the phones.";
 const description =
   "PennForge is the AI-powered phone receptionist for contractors and home-service businesses. 24/7 call answering, lead capture, and message taking. Never miss another call.";
 
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   authors: [{ name: brand.name }],
   creator: brand.name,
   alternates: {
-    canonical: seo.canonicalUrl,
+    canonical: "/",
   },
   openGraph: {
     type: "website",

@@ -3,8 +3,7 @@ import { Reveal } from "./Reveal";
 
 /**
  * Section D — How PennForge Works. Four-step timeline from ringing phone
- * to qualified lead, with a qualification note on configuration-dependent
- * features.
+ * to an emailed message.
  */
 export function HowItWorks() {
   return (
@@ -23,7 +22,7 @@ export function HowItWorks() {
             className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
-            From Ringing Phone to Qualified Lead.
+            How Lucy Handles Your Calls.
           </h2>
           <p className="mt-5 text-lg text-slate-300">
             No new hardware, no app for your customers to download. They call

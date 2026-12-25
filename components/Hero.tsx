@@ -60,6 +60,9 @@ export function Hero() {
             >
               {contact.phone}
             </a>
+            <p className="mt-2 text-sm font-semibold text-forge-300">
+              Call Lucy and hear her yourself. It&apos;s free.
+            </p>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               Talk to Lucy herself — no script, no recording. Leave your details
               and we&apos;ll get back to you promptly. Prefer email?{" "}
@@ -76,7 +79,7 @@ export function Hero() {
               onClick={openDemo}
               className="group inline-flex items-center justify-center gap-2 rounded-xl bg-forge-500 px-7 py-3.5 text-base font-semibold text-slate-900 shadow-xl shadow-forge-500/25 transition-all hover:bg-forge-400 hover:shadow-forge-400/30"
             >
-              {ctaLabels.bookFreeDemo}
+              {ctaLabels.requestFreeDemo}
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
             </button>
             <a
@@ -85,13 +88,13 @@ export function Hero() {
             >
               {ctaLabels.seeHowItWorks}
             </a>
-            <a
-              href="/onboarding"
-              className="inline-flex items-center justify-center rounded-xl border border-forge-500/50 bg-forge-500/10 px-7 py-3.5 text-base font-semibold text-forge-400 transition-colors hover:border-forge-400 hover:bg-forge-500/20"
-            >
+          </div>
+          <p className="mt-4 text-sm text-slate-400">
+            Ready to sign up?{" "}
+            <a href="/onboarding" className="font-semibold text-forge-400 underline underline-offset-4 hover:text-white">
               Start Onboarding
             </a>
-          </div>
+          </p>
 
           <ul
             className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7"

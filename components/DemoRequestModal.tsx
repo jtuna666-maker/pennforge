@@ -271,7 +271,7 @@ export function DemoRequestModal() {
         ) : (
           <>
             <h2 id="demo-modal-title" className="pr-8 text-2xl font-bold text-white">
-              Book a Free Demo
+              Request a Free Demo
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
               Tell us about your business and we&apos;ll show you how PennForge

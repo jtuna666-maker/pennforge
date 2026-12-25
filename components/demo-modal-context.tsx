@@ -13,7 +13,7 @@ const DemoModalContext = createContext<DemoModalContextValue | null>(null);
 
 /**
  * Provides openDemo()/closeDemo() to every CTA on the page so all
- * "Book a Demo" buttons share one demo-request modal instance.
+ * "Request a Demo" buttons share one demo-request modal instance.
  */
 export function DemoModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);

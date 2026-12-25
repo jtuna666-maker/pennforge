@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { SubpageHeader } from "@/components/SubpageHeader";
 
 export const metadata: Metadata = {
   title: "Terms of Service — PennForge",
   description:
     "PennForge terms of service: plans, pricing, cancellation, and how Lucy works.",
+  alternates: { canonical: "/terms-of-service" },
 };
 
 export default function TermsOfService() {
   return (
     <main className="bg-navy-950">
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+        <SubpageHeader />
         <h1 className="font-display text-4xl font-black tracking-tight text-white">
           PennForge Terms &amp; Conditions
         </h1>
@@ -23,7 +26,10 @@ export default function TermsOfService() {
           the service.
         </p>
         <p className="mt-4 leading-relaxed text-slate-300">
-          Contact us: jesse@pennforge.app · (570) 529-9998
+          Contact us:{" "}
+          <a href="mailto:jesse@pennforge.app" className="underline">jesse@pennforge.app</a>{" "}
+          ·{" "}
+          <a href="tel:+15705299998" className="underline">(570) 529-9998</a>
         </p>
 
         <section className="mt-10">
@@ -32,7 +38,7 @@ export default function TermsOfService() {
             PennForge answers calls to your business phone number using Lucy,
             our AI receptionist. Lucy greets callers, gathers their name,
             callback number, and reason for calling, and sends that information
-            to you by text message so you can follow up.
+            to you by email so you can follow up.
           </p>
         </section>
 
@@ -42,7 +48,7 @@ export default function TermsOfService() {
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-slate-300">
             <li>
-              <strong className="text-slate-200">Professional plan:</strong> $299
+              <strong className="text-slate-200">Professional plan:</strong> $199
               per month
             </li>
             <li>
@@ -193,7 +199,10 @@ export default function TermsOfService() {
         <section className="mt-10">
           <h2 className="text-xl font-bold text-white">12. Contact</h2>
           <p className="mt-3 leading-relaxed text-slate-300">
-            Questions about these terms: jesse@pennforge.app · (570) 529-9998
+            Questions about these terms:{" "}
+            <a href="mailto:jesse@pennforge.app" className="underline">jesse@pennforge.app</a>{" "}
+            ·{" "}
+            <a href="tel:+15705299998" className="underline">(570) 529-9998</a>
           </p>
         </section>
       </div>

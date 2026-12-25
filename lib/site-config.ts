@@ -36,7 +36,7 @@ export const legal = {
 
 export const seo = {
   /** Update this when a custom production domain is connected. */
-  canonicalUrl: "https://pennforge.app/",
+  canonicalUrl: "https://www.pennforge.app/",
   siteName: "PennForge",
 };
 
@@ -53,9 +53,9 @@ export const navLinks = [
 ] as const;
 
 export const ctaLabels = {
-  bookDemo: "Book a Demo",
-  bookFreeDemo: "Book a Free Demo",
-  bookYourFreeDemo: "Book Your Free Demo",
+  requestDemo: "Request a Demo",
+  requestFreeDemo: "Request a Free Demo",
+  requestYourFreeDemo: "Request Your Free Demo",
   seeHowItWorks: "See How It Works",
   askQuestion: "Ask a Question",
 } as const;
@@ -64,16 +64,16 @@ export const ctaLabels = {
 // Hero
 // ---------------------------------------------------------------------------
 export const hero = {
-  eyebrow: "AI-Powered Receptionist for Contractors",
+  eyebrow: "You do your job. We handle the phones.",
   headlineTop: "EVERY CALL ANSWERED.",
   headlineAccent: "EVERY MESSAGE TAKEN.",
   subcopy:
-    "You’re busy getting the job done. PennForge handles the phone — Lucy answers your calls and takes the message, 24/7, so no customer goes unanswered.",
+    "You’re busy getting the job done. PennForge handles the phone — Lucy answers your calls and takes the message, 24/7, so callers get an answer instead of voicemail.",
   benefits: [
     "Answer Calls 24/7",
     "Capture New Leads",
     "Take Messages",
-    "Grow Revenue",
+    "Catch More Leads",
   ] as string[],
 } as const;
 
@@ -121,12 +121,12 @@ export const howItWorksSteps = [
   {
     number: "04",
     title: "You Get the Lead",
-    body: "The message is sent straight to you, so you can call back with the details in hand.",
+    body: "The message is emailed straight to you, so you can call back with the details in hand.",
   },
 ] as const;
 
 export const howItWorksNote =
-  "Call routing and message delivery are set up during onboarding to match how you work.";
+  "During setup, you tell us where to email your call summaries and which urgent calls, if any, should be passed to you.";
 
 // ---------------------------------------------------------------------------
 // Interactive demo preview (Section E)
@@ -167,7 +167,7 @@ export const features = [
   {
     icon: "PhoneCall",
     title: "24/7 Call Answering",
-    body: "Every call gets answered — nights, weekends, holidays. No more ringing out to voicemail.",
+    body: "Callers get an answer instead of voicemail — nights, weekends, holidays.",
   },
   {
     icon: "UserPlus",
@@ -175,24 +175,24 @@ export const features = [
     body: "Names, numbers, and service needs are collected on every call so no inquiry slips away.",
   },
   {
-    icon: "CalendarCheck",
+    icon: "MessageSquare",
     title: "Message Taking",
-    body: "Every caller can leave a detailed message — name, number, and what they need — sent straight to you so you can call back.",
+    body: "Every caller can leave a detailed message — name, number, and what they need — emailed straight to you so you can call back.",
   },
   {
     icon: "BookOpen",
-    title: "Business-Specific Answers",
-    body: "Trained on your services, service area, and hours to answer the questions callers ask most.",
+    title: "Answers About Your Business",
+    body: "Lucy knows your services, service area, and hours, so she can answer the questions callers ask most.",
   },
   {
     icon: "BellRing",
     title: "Call Summaries & Notifications",
-    body: "Get a clear summary after each call so you know exactly who called and what they need.",
+    body: "Get a clear summary by email after each call so you know exactly who called and what they need.",
   },
   {
     icon: "PhoneForwarded",
-    title: "Call Transfers & Escalation",
-    body: "Urgent or sensitive calls can be transferred to you or your team when it matters.",
+    title: "Calls Passed to a Real Person",
+    body: "Urgent or sensitive calls can be transferred to you or your team — a real person — when it matters.",
   },
   {
     icon: "MoonStar",
@@ -247,16 +247,16 @@ export const pricing = {
   overageRate: 0.2,
   includedMinutes: 500,
   includes: [
-    "AI receptionist answering",
+    "Lucy, your AI receptionist, answers your calls",
     "24/7 availability",
     "500 AI call minutes per month",
-    "Custom business knowledge base",
-    "Lead information capture",
-    "Warm transfer for urgent calls",
-    "Call summaries and notifications",
-    "Custom greeting wording and basic call routing",
+    "Lucy learns your services, area, and hours",
+    "Takes the caller’s name, number, and what they need",
+    "Urgent calls can be transferred to you or your team",
+    "Call summaries by email after every call",
+    "Custom greeting wording",
   ] as string[],
-  note: "Advanced integrations and specific capabilities are subject to onboarding configuration and platform support.",
+  note: "Questions about your setup? Call Lucy or email Jesse and we’ll walk you through it.",
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -303,11 +303,11 @@ export const faqs = [
   },
   {
     q: "Can it schedule appointments?",
-    a: "Not yet. Right now Lucy answers the call, takes the message — including any time the caller asks for — and sends it to you, so you call back and set the time yourself.",
+    a: "Not yet. Right now Lucy answers the call, takes the message — including any time the caller asks for — and emails it to you, so you call back and set the time yourself.",
   },
   {
     q: "What happens if a customer needs to speak with a real person?",
-    a: "PennForge can transfer calls to you or a team member when a caller needs a human — for example, urgent or sensitive situations you define during setup.",
+    a: "PennForge can transfer calls to you or a team member when a caller needs a real person — for example, urgent or sensitive situations you define during setup.",
   },
   {
     q: "Can I customize what the AI says?",
@@ -327,7 +327,7 @@ export const faqs = [
   },
   {
     q: "Will customers know they’re speaking with AI?",
-    a: "It greets professionally and identifies as an AI receptionist where required by law.",
+    a: "Lucy greets callers professionally. Where the law requires it, she tells them she’s an AI receptionist.",
   },
 ] as const;
 

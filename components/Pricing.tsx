@@ -85,7 +85,7 @@ export function Pricing() {
                 onClick={openDemo}
                 className="mt-8 w-full rounded-xl bg-forge-500 px-7 py-4 text-base font-semibold text-slate-900 shadow-xl shadow-forge-500/25 transition-all hover:bg-forge-400"
               >
-                {ctaLabels.bookFreeDemo}
+                {ctaLabels.requestFreeDemo}
               </button>
 
               <p className="mt-5 text-center text-xs leading-relaxed text-slate-500">
