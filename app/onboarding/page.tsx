@@ -8,10 +8,30 @@
 import { useState } from "react";
 import { SubpageHeader } from "@/components/SubpageHeader";
 
-const STRIPE_PAYMENT_LINK_HREF = "https://buy.stripe.com/aFacN4559cD42cC1ONao805";
+const PLAN_OPTIONS = [
+  {
+    value: "Monthly — $199/month + $99 onboarding",
+    label: "Monthly — $199/month (+ $99 one-time onboarding)",
+    href: "https://buy.stripe.com/aFacN4559cD42cC1ONao805",
+    payLabel: "Pay Monthly — $99 setup + $199/month with Stripe",
+  },
+  {
+    value: "6-Month — $1,074 prepaid, onboarding waived",
+    label: "6-Month — $1,074 prepaid (works out to $179/month, onboarding waived)",
+    href: "https://buy.stripe.com/cNidR80OT32u6sSbpnao806",
+    payLabel: "Pay 6-Month — $1,074 with Stripe",
+  },
+  {
+    value: "Yearly — $1,990 prepaid, onboarding waived",
+    label: "Yearly — $1,990 prepaid (2 months free, works out to $165.83/month, onboarding waived)",
+    href: "https://buy.stripe.com/28EcN40OTdH8g3sdxvao807",
+    payLabel: "Pay Yearly — $1,990 with Stripe",
+  },
+] as const;
 
 export default function OnboardingPage() {
   const [values, setValues] = useState({
+    plan: "",
     businessName: "",
     businessType: "",
     serviceArea: "",
@@ -83,20 +103,31 @@ export default function OnboardingPage() {
         </h1>
         <p className="mt-3 text-slate-300">
           Thanks — your onboarding details are with Jesse. To start your
-          service, complete payment now: $99 one-time setup + your first
-          $199/month.
+          service, complete payment now for the plan you picked
+          {values.plan ? <>: <strong className="text-slate-100">{values.plan}</strong></> : null}.
         </p>
-        <a
-          href={STRIPE_PAYMENT_LINK_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-block rounded-md bg-orange-500 px-6 py-3 font-semibold text-slate-900"
-        >
-          Pay $99 setup + $199/month with Stripe
-        </a>
+        <div className="mt-6 flex flex-col items-start gap-3">
+          {PLAN_OPTIONS.map((option) => (
+            <a
+              key={option.value}
+              href={option.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                values.plan === option.value
+                  ? "inline-block rounded-md bg-orange-500 px-6 py-3 font-semibold text-slate-900"
+                  : "inline-block rounded-md border border-slate-500 px-6 py-3 font-semibold text-slate-200"
+              }
+            >
+              {option.payLabel}
+            </a>
+          ))}
+        </div>
         <p className="mt-4 text-sm text-slate-400">
-          PennForge is month-to-month, $199/month, 500 AI minutes included,
-          $0.20/minute overage. Setup is in 2–3 business days once onboarding
+          Every plan includes 500 AI minutes a month; extra minutes are
+          $0.20 each, billed monthly. Prepaid plans renew at the same price —
+          cancel before renewal and service runs to the end of your term.
+          Setup is in 2–3 business days once onboarding
           and payment are complete. Questions? Call Lucy at{" "}
           <a href="tel:+15705299998" className="underline">
             (570) 529-9998
@@ -126,8 +157,8 @@ export default function OnboardingPage() {
         <ol className="mt-2 list-decimal space-y-1 pl-5">
           <li>Fill in this questionnaire.</li>
           <li>
-            After you submit, complete payment for the $99 one-time setup and
-            your first $199/month via Stripe (link on the next screen).
+            After you submit, complete payment for your chosen plan via
+            Stripe (links on the next screen).
           </li>
           <li>
             We confirm your details, configure your greeting, business
@@ -139,10 +170,14 @@ export default function OnboardingPage() {
           </li>
         </ol>
         <p className="mt-3">
-          <strong>Price:</strong> $99 one-time setup + $199/month, 500 AI
-          minutes included, $0.20/minute overage. Month-to-month, cancel with
-          30 days&apos; notice. $99 setup is non-refundable. Unused minutes do
-          not roll over.
+          <strong>Price:</strong> Monthly $199/month + $99 one-time
+          onboarding, month-to-month, cancel with 30 days&apos; notice — or
+          prepay and save: 6 months $1,074, 1 year $1,990 (2 months free),
+          onboarding waived on prepaid. Every plan: 500 AI minutes included,
+          $0.20/minute overage billed monthly. Prepaid plans renew at the
+          same price; cancel before renewal and service runs to the end of
+          your term. Refunds only before setup is complete and calls start.
+          Unused minutes do not roll over.
         </p>
         <p className="mt-2">
           <strong>What Lucy does:</strong> Answers 24/7, greets callers,
@@ -155,6 +190,26 @@ export default function OnboardingPage() {
       </div>
 
       <form onSubmit={onSubmit} className="mt-8 space-y-6">
+        <section>
+          <h2 className="text-xl font-semibold text-slate-100">Your plan</h2>
+          <div className="mt-3">
+            <label className={labelClass} htmlFor="plan">Choose your plan *</label>
+            <select className={inputClass} id="plan" name="plan" required value={values.plan} onChange={set("plan")}>
+              <option value="">Choose one…</option>
+              {PLAN_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-xs text-slate-400">
+              Same service on every plan — Lucy answers 24/7, takes the
+              message, transfers urgent calls, and emails you a summary after
+              every call. You pay on the next screen after submitting.
+            </p>
+          </div>
+        </section>
+
         <section>
           <h2 className="text-xl font-semibold text-slate-100">Your business</h2>
           <div className="mt-3 space-y-4">
@@ -303,8 +358,12 @@ export default function OnboardingPage() {
           <label className="mt-4 flex items-start gap-2 text-sm text-slate-300">
             <input type="checkbox" name="termsAck" required className="mt-1" checked={termsAck} onChange={(e) => setTermsAck(e.target.checked)} />
             <span>
-              I understand PennForge is month-to-month, $199/month + $99 setup,
-              500 minutes included, and that Lucy is an AI receptionist who
+              I understand the plan I picked above (Monthly $199/month + $99
+              onboarding, or prepaid 6-Month $1,074 / Yearly $1,990 with
+              onboarding waived), 500 minutes included, extra minutes
+              $0.20 each billed monthly, prepaid renews at the same price and
+              is non-refundable once setup is complete and calls start, and
+              that Lucy is an AI receptionist who
               emails you a summary after every call — PennForge does not record call audio
               and is not an emergency service. I have read the{" "}
               <a href="/terms-of-service" className="underline">Terms of Service</a>{" "}

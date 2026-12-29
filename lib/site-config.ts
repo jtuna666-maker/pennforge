@@ -238,7 +238,7 @@ export const industries = [
 ] as const;
 
 // ---------------------------------------------------------------------------
-// Pricing (Section H) — exact approved offer. Do not add tiers/discounts.
+// Pricing (Section H) — approved Dec 29, 2026: Monthly anchor + 6-Month + Yearly prepaid.
 // ---------------------------------------------------------------------------
 export const pricing = {
   planName: "PennForge Professional",
@@ -246,6 +246,38 @@ export const pricing = {
   setupFee: 99,
   overageRate: 0.2,
   includedMinutes: 500,
+  plans: [
+    {
+      name: "Monthly",
+      price: "$199/month",
+      lines: [
+        "$99 one-time onboarding. Month-to-month, cancel with 30 days' notice.",
+        "Best if you want to start small.",
+      ],
+      href: "https://buy.stripe.com/aFacN4559cD42cC1ONao805",
+      cta: "Start Monthly",
+      featured: false,
+    },
+    {
+      name: "6-Month",
+      price: "$1,074",
+      priceNote: "works out to $179/month",
+      lines: ["Onboarding waived. Save $219 vs monthly."],
+      href: "https://buy.stripe.com/cNidR80OT32u6sSbpnao806",
+      cta: "Start 6-Month",
+      featured: false,
+    },
+    {
+      name: "Yearly",
+      price: "$1,990",
+      priceNote: "works out to $165.83/month",
+      badge: "⭐ Best value",
+      lines: ["2 months free. Onboarding waived. Save $497 vs monthly."],
+      href: "https://buy.stripe.com/28EcN40OTdH8g3sdxvao807",
+      cta: "Start Yearly",
+      featured: true,
+    },
+  ],
   includes: [
     "Lucy, your AI receptionist, answers your calls",
     "24/7 availability",
@@ -323,7 +355,7 @@ export const faqs = [
   },
   {
     q: "Is there a contract or cancellation policy?",
-    a: "Month-to-month, no long-term contract, cancel with 30 days' notice. The $99 setup is non-refundable, and unused minutes don't roll over.",
+    a: "Monthly is month-to-month, cancel with 30 days' notice. Or prepay: 6 months for $1,074 or a year for $1,990, onboarding waived on both. Prepaid plans renew at the same price; cancel before renewal and service runs to the end of your term. Unused minutes don't roll over.",
   },
   {
     q: "Will customers know they’re speaking with AI?",

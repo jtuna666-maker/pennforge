@@ -6,6 +6,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 type OnboardingBody = {
+  plan?: unknown;
   businessName?: unknown;
   businessType?: unknown;
   serviceArea?: unknown;
@@ -35,6 +36,7 @@ const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 function validate(body: OnboardingBody): string[] {
   const errors: string[] = [];
+  if (!str(body.plan)) errors.push("Please choose a plan.");
   if (!str(body.businessName)) errors.push("Business name is required.");
   if (!str(body.businessType)) errors.push("Type of business is required.");
   if (!str(body.services)) errors.push("Services are required.");
@@ -52,6 +54,7 @@ function validate(body: OnboardingBody): string[] {
   if (body.termsAck !== true)
     errors.push("Please confirm you understand the terms.");
   for (const field of [
+    "plan",
     "businessName",
     "businessType",
     "serviceArea",
@@ -123,6 +126,7 @@ export async function POST(req: NextRequest) {
   const text = [
     "New PennForge onboarding submission",
     "",
+    `Plan: ${str(body.plan) || "Not provided"}`,
     `Business: ${str(body.businessName)} (${str(body.businessType)})`,
     `Service area: ${str(body.serviceArea) || "Not provided"}`,
     `Services: ${str(body.services)}`,
@@ -148,7 +152,7 @@ export async function POST(req: NextRequest) {
     "Notes for Jesse:",
     str(body.notes) || "Not provided",
     "",
-    "Payment: customer was shown the Stripe Payment Link on the confirmation screen after submitting. Check Stripe for payment before onboarding.",
+    "Payment: customer was shown the Stripe Payment Links for all three plans on the confirmation screen after submitting (their picked plan highlighted). Check Stripe for payment before onboarding.",
   ].join("\n");
 
   try {

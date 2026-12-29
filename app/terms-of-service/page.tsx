@@ -17,7 +17,7 @@ export default function TermsOfService() {
           PennForge Terms &amp; Conditions
         </h1>
         <p className="mt-4 text-sm text-slate-400">
-          Effective date: October 30, 2026
+          Effective date: December 29, 2026
         </p>
         <p className="mt-6 leading-relaxed text-slate-300">
           These terms govern your use of PennForge, an AI-powered phone
@@ -48,25 +48,36 @@ export default function TermsOfService() {
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-slate-300">
             <li>
-              <strong className="text-slate-200">Professional plan:</strong> $199
-              per month
+              <strong className="text-slate-200">Monthly plan:</strong> $199
+              per month, plus a $99 one-time onboarding (setup) fee.
+              Month-to-month; cancel with 30 days’ notice.
             </li>
             <li>
-              <strong className="text-slate-200">One-time setup fee:</strong> $99
-              (non-refundable)
+              <strong className="text-slate-200">6-Month plan:</strong> $1,074
+              paid up front (works out to $179 per month). Onboarding fee
+              waived.
+            </li>
+            <li>
+              <strong className="text-slate-200">Yearly plan:</strong> $1,990
+              paid up front (works out to $165.83 per month — 2 months free).
+              Onboarding fee waived.
             </li>
             <li>
               <strong className="text-slate-200">Included minutes:</strong> 500 AI
-              call minutes per month; unused minutes do not roll over
+              call minutes per month on every plan; unused minutes do not roll over
             </li>
             <li>
               <strong className="text-slate-200">Additional minutes:</strong> $0.20
-              per minute over the included amount
+              per minute over the included amount, billed monthly on every
+              plan, including prepaid plans
             </li>
           </ul>
           <p className="mt-3 leading-relaxed text-slate-300">
-            Prices may change with reasonable notice. Continued use after a
-            price change means you accept the new price.
+            Every plan includes the same service; only the billing differs.
+            Prepaid plans renew at the same plan price unless PennForge gives
+            at least 60 days’ notice of a price change before renewal.
+            Monthly plan prices may change with reasonable notice. Continued
+            use after a price change means you accept the new price.
           </p>
         </section>
 
@@ -75,9 +86,33 @@ export default function TermsOfService() {
             3. Term and cancellation
           </h2>
           <p className="mt-3 leading-relaxed text-slate-300">
-            Service is month-to-month. There is no long-term contract. Either
-            side may cancel with 30 days’ notice. Service continues until the
-            end of the notice period. The $99 setup fee is non-refundable.
+            <strong className="text-slate-200">Monthly plan:</strong> service
+            is month-to-month. Either side may cancel with 30 days’ notice.
+            Service continues until the end of the notice period.
+          </p>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            <strong className="text-slate-200">Prepaid plans (6-Month and
+            Yearly):</strong> the plan fee is paid up front for the full term.
+            Prepaid fees are non-refundable once setup is complete and calls
+            have started. Cancelling a prepaid plan stops the renewal — you
+            will not be charged again — and service continues until the end
+            of the paid term. You may cancel any time before renewal at no
+            fee. We will email you a reminder before a prepaid renewal
+            charge so it never comes as a surprise.
+          </p>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            <strong className="text-slate-200">Refunds:</strong> refunds are
+            available only before setup is complete and before calls start.
+            The $99 onboarding fee on the Monthly plan is non-refundable once
+            setup work has begun. There are no mid-term downgrades or partial
+            refunds on prepaid plans.
+          </p>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            <strong className="text-slate-200">Switching plans:</strong> you
+            may switch from Monthly to a prepaid plan at any time; the prepaid
+            term starts at the switch and onboarding already paid is not
+            refunded. Switching from a prepaid plan to Monthly takes effect
+            at the end of the prepaid term.
           </p>
         </section>
 
@@ -153,7 +188,13 @@ export default function TermsOfService() {
             8. Billing and payment
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-slate-300">
-            <li>Billing is monthly, in advance, to the payment method you provide.</li>
+            <li>
+              Monthly plan billing is monthly, in advance. Prepaid plans are
+              billed up front for the full term and auto-renew at the same
+              price at the end of the term unless cancelled before renewal.
+              Additional-minutes (overage) charges are billed monthly on
+              every plan. All charges go to the payment method you provide.
+            </li>
             <li>
               If a payment fails, we will notify you, and service may be paused
               until payment is made.
