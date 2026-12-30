@@ -98,17 +98,28 @@ async function reportAffitorLead(body: OnboardingBody): Promise<void> {
   const clickId = str(body.affitorClick).slice(0, 200);
   const code = str(body.affitorCode).slice(0, 200);
   const email = str(body.contactEmail);
-  if (!affitorKey || (!clickId && !code) || !EMAIL_RE.test(email)) return;
+  if (!affitorKey || !clickId || !EMAIL_RE.test(email)) return;
   try {
-    await fetch("https://affitor.com/api/v1/leads", {
+    // No account ID exists yet at onboarding; a hashed email is the
+    // stable customer_key Affitor needs alongside the click ID.
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(email.toLowerCase())
+    );
+    const customerKey = Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    await fetch("https://api.affitor.com/api/v1/track/lead", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${affitorKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        ...(clickId ? { click_id: clickId } : { code }),
+        click_id: clickId,
+        customer_key: customerKey,
         email,
+        ...(code ? { code } : {}),
       }),
       signal: AbortSignal.timeout(5000),
       cache: "no-store",

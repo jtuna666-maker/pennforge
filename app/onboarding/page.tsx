@@ -42,8 +42,10 @@ const PLAN_OPTIONS = [
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Affitor partner attribution: tracker.js sets affitor_click / affitor_code
-// cookies when a visitor arrives via a partner link (?via=code).
+// Affitor partner attribution: the tracker sets affitor_click_id and
+// affitor_aff_url cookies when a visitor arrives via a partner link
+// (?aff=code or ?via=code; aff takes precedence). Legacy cookie names
+// are read as fallbacks.
 function readCookie(name: string): string {
   if (typeof document === "undefined") return "";
   const match = document.cookie
@@ -161,9 +163,25 @@ function OnboardingForm() {
       const messageDestination = [summaryEmail.trim(), summaryEmailAlt.trim()]
         .filter(Boolean)
         .join(", ");
-      const affitorClick = readCookie("affitor_click");
-      const affitorCode =
-        readCookie("affitor_code") || (searchParams.get("via") ?? "").trim();
+      const affitorClick =
+        readCookie("affitor_click_id") || readCookie("affitor_click");
+      let affitorCode =
+        readCookie("customer_code") ||
+        readCookie("affitor_code") ||
+        (searchParams.get("aff") ?? "").trim() ||
+        (searchParams.get("via") ?? "").trim();
+      if (!affitorCode) {
+        try {
+          const landing = new URL(readCookie("affitor_aff_url"));
+          affitorCode = (
+            landing.searchParams.get("aff") ??
+            landing.searchParams.get("via") ??
+            ""
+          ).trim();
+        } catch {
+          // No usable landing-URL cookie; partner code stays empty.
+        }
+      }
       setPartnerCode(affitorCode);
       const res = await fetch("/api/onboarding", {
         method: "POST",

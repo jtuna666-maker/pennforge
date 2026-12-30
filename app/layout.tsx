@@ -158,8 +158,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   gtag('config', 'G-XBEHCRG1LC');`}
         </Script>
         <Script
-          src="https://affitor.com/tracker.js"
-          data-program-id="1601"
+          src="https://api.affitor.com/js/affitor-tracker.js"
+          data-affitor-program-id="1601"
           strategy="afterInteractive"
         />
         <Script id="datamoon-pixel" strategy="afterInteractive">

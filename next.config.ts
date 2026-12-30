@@ -12,11 +12,11 @@ import type { NextConfig } from "next";
  */
 const contentSecurityPolicyReportOnly = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://app.datamoon.com https://va.vercel-scripts.com https://js.stripe.com https://affitor.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://app.datamoon.com https://va.vercel-scripts.com https://js.stripe.com https://affitor.com https://api.affitor.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://app.datamoon.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://affitor.com",
+  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://app.datamoon.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://affitor.com https://api.affitor.com",
   "frame-src https://js.stripe.com https://hooks.stripe.com",
   "form-action 'self' https://buy.stripe.com https://checkout.stripe.com",
   "base-uri 'self'",
