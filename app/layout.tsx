@@ -109,6 +109,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Analytics />
         <SpeedInsights />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-XBEHCRG1LC"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XBEHCRG1LC');`}
+        </Script>
         <Script id="datamoon-pixel" strategy="afterInteractive">
           {`(function(s, p, i, c, e) {
     s[e] = s[e] || function() { (s[e].a = s[e].a || []).push(arguments); };
