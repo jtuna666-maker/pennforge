@@ -27,7 +27,7 @@ export function Faq() {
             className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
-            Questions, Answered.
+            Questions, answered.
           </h2>
         </Reveal>
 

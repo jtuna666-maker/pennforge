@@ -1,9 +1,7 @@
 import {
   BellRing,
   BookOpen,
-  MessageSquare,
   Megaphone,
-  MoonStar,
   PhoneCall,
   PhoneForwarded,
   UserPlus,
@@ -16,11 +14,9 @@ import { Reveal } from "./Reveal";
 const iconMap: Record<string, LucideIcon> = {
   PhoneCall,
   UserPlus,
-  MessageSquare,
   BookOpen,
   BellRing,
   PhoneForwarded,
-  MoonStar,
   Megaphone,
 };
 
@@ -44,15 +40,15 @@ export function Features() {
             className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
-            Everything Your Phone Should Be Doing for You.
+            Everything your phone should be doing for you.
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, i) => {
             const Icon = iconMap[feature.icon] ?? PhoneCall;
             return (
-              <Reveal key={feature.title} delay={0.06 * (i % 4)}>
+              <Reveal key={feature.title} delay={0.06 * (i % 3)}>
                 <article className="group h-full rounded-2xl border border-white/10 bg-navy-950/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-forge-500/40 hover:shadow-xl hover:shadow-forge-500/10">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-forge-500/25 to-forge-500/10 text-forge-400 transition-transform duration-300 group-hover:scale-110">
                     <Icon size={22} aria-hidden="true" />

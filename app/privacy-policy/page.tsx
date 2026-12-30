@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   description:
     "PennForge privacy policy: what information we collect, how we use it, and what choices you have.",
   alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    title: "Privacy Policy — PennForge",
+    description:
+      "PennForge privacy policy: what information we collect, how we use it, and what choices you have.",
+    url: "https://www.pennforge.app/privacy-policy",
+    type: "website",
+  },
 };
 
 export default function PrivacyPolicy() {
@@ -17,7 +24,11 @@ export default function PrivacyPolicy() {
           PennForge Privacy Policy
         </h1>
         <p className="mt-4 text-sm text-slate-400">
-          Effective date: October 30, 2026
+          Effective date: December 30, 2026
+        </p>
+        <p className="mt-2 text-sm text-slate-400">
+          PennForge is operated by Jesse Tunnicliff, sole proprietor, Troy,
+          Pennsylvania.
         </p>
         <p className="mt-6 leading-relaxed text-slate-300">
           PennForge provides an AI-powered phone receptionist for service
@@ -76,6 +87,9 @@ export default function PrivacyPolicy() {
               Basic technical information our website host records automatically,
               such as browser type and pages visited
             </li>
+            <li>
+              Analytics data from Google Analytics (see Section 3)
+            </li>
           </ul>
         </section>
 
@@ -87,7 +101,7 @@ export default function PrivacyPolicy() {
             We use the information we collect to:
           </p>
           <ul className="mt-2 list-disc space-y-2 pl-6 leading-relaxed text-slate-300">
-            <li>Provide the receptionist service and deliver message alerts to you</li>
+            <li>Provide the receptionist service and email call summaries to you</li>
             <li>Set up and manage your account and billing</li>
             <li>Respond to your questions and demo requests</li>
             <li>Operate, maintain, and improve the service</li>
@@ -105,11 +119,15 @@ export default function PrivacyPolicy() {
           <ul className="mt-2 list-disc space-y-2 pl-6 leading-relaxed text-slate-300">
             <li>
               <strong className="text-slate-200">Phone provider (Twilio):</strong>{" "}
-              carries the calls and sends message alerts
+              carries calls to and from Lucy and provides call records
             </li>
             <li>
               <strong className="text-slate-200">AI provider (OpenAI):</strong>{" "}
               powers Lucy’s understanding and replies during calls
+            </li>
+            <li>
+              <strong className="text-slate-200">Voice provider (ElevenLabs):</strong>{" "}
+              generates Lucy’s speaking voice
             </li>
             <li>
               <strong className="text-slate-200">Hosting providers (Microsoft Azure, Vercel):</strong>{" "}
@@ -117,7 +135,13 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               <strong className="text-slate-200">Email provider (Resend):</strong>{" "}
-              delivers demo-request and service emails
+              delivers call summaries, demo-request, and service emails
+            </li>
+            <li>
+              <strong className="text-slate-200">Analytics (Google Analytics):</strong>{" "}
+              measures website visits (pages viewed, approximate location,
+              device/browser) so we can improve the site. It does not receive
+              caller information or call content.
             </li>
           </ul>
           <p className="mt-3 leading-relaxed text-slate-300">
@@ -162,6 +186,12 @@ export default function PrivacyPolicy() {
             requires us to keep something. Note that call records held by our
             phone provider follow the provider’s own retention period (see
             Section 5), which PennForge does not control.
+          </p>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            Call summary emails are kept as part of providing the service and
+            for a reasonable period afterward, for example to handle billing
+            or service questions. You may ask us to delete call summaries we
+            hold (see Section 8).
           </p>
         </section>
 

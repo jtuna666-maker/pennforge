@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   description:
     "PennForge terms of service: plans, pricing, cancellation, and how Lucy works.",
   alternates: { canonical: "/terms-of-service" },
+  openGraph: {
+    title: "Terms of Service — PennForge",
+    description:
+      "PennForge terms of service: plans, pricing, cancellation, and how Lucy works.",
+    url: "https://www.pennforge.app/terms-of-service",
+    type: "website",
+  },
 };
 
 export default function TermsOfService() {
@@ -18,6 +25,10 @@ export default function TermsOfService() {
         </h1>
         <p className="mt-4 text-sm text-slate-400">
           Effective date: December 29, 2026
+        </p>
+        <p className="mt-2 text-sm text-slate-400">
+          PennForge is operated by Jesse Tunnicliff, sole proprietor, Troy,
+          Pennsylvania.
         </p>
         <p className="mt-6 leading-relaxed text-slate-300">
           These terms govern your use of PennForge, an AI-powered phone
@@ -36,9 +47,12 @@ export default function TermsOfService() {
           <h2 className="text-xl font-bold text-white">1. The service</h2>
           <p className="mt-3 leading-relaxed text-slate-300">
             PennForge answers calls to your business phone number using Lucy,
-            our AI receptionist. Lucy greets callers, gathers their name,
-            callback number, and reason for calling, and sends that information
-            to you by email so you can follow up.
+            our AI receptionist. Lucy greets callers, answers common questions
+            about your business using information you provide, gathers the
+            caller&apos;s name, callback number, and reason for calling,
+            transfers calls to you or your team under rules you define during
+            setup, and emails you a summary after every call. Lucy does not
+            book appointments or dispatch work.
           </p>
         </section>
 
@@ -76,8 +90,9 @@ export default function TermsOfService() {
             Every plan includes the same service; only the billing differs.
             Prepaid plans renew at the same plan price unless PennForge gives
             at least 60 days’ notice of a price change before renewal.
-            Monthly plan prices may change with reasonable notice. Continued
-            use after a price change means you accept the new price.
+            Monthly plan prices may change with at least 60 days’ notice
+            before the change takes effect. Continued use after a price change
+            means you accept the new price.
           </p>
         </section>
 
@@ -97,15 +112,15 @@ export default function TermsOfService() {
             have started. Cancelling a prepaid plan stops the renewal — you
             will not be charged again — and service continues until the end
             of the paid term. You may cancel any time before renewal at no
-            fee. We will email you a reminder before a prepaid renewal
+            fee. We will email you a reminder 7 days before a prepaid renewal
             charge so it never comes as a surprise.
           </p>
           <p className="mt-3 leading-relaxed text-slate-300">
-            <strong className="text-slate-200">Refunds:</strong> refunds are
-            available only before setup is complete and before calls start.
-            The $99 onboarding fee on the Monthly plan is non-refundable once
-            setup work has begun. There are no mid-term downgrades or partial
-            refunds on prepaid plans.
+            <strong className="text-slate-200">Refunds:</strong>{" "}
+            {"The $99 onboarding fee is non-refundable once setup work has begun. If you cancel before setup work begins, we'll refund it in full."}{" "}
+            Prepaid fees are non-refundable once setup is complete and calls
+            have started. There are no mid-term downgrades or partial refunds
+            on prepaid plans.
           </p>
           <p className="mt-3 leading-relaxed text-slate-300">
             <strong className="text-slate-200">Switching plans:</strong> you
@@ -204,6 +219,13 @@ export default function TermsOfService() {
               except where the law says otherwise.
             </li>
           </ul>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            <strong className="text-slate-200">Goldback payments.</strong> We
+            accept Goldbacks by mail or in person for any plan. Your term and
+            setup begin once payment is received and processed. Goldback
+            payments follow the same refund and cancellation rules as card
+            payments in Section 3.
+          </p>
         </section>
 
         <section className="mt-10">

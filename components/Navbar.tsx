@@ -44,8 +44,8 @@ export function Navbar() {
         <a href={contact.phoneHref} className="hover:text-forge-400">
           Call {contact.phone}
         </a>
-        <span className="mx-3 text-slate-500" aria-hidden="true">·</span>
-        <a href={`mailto:${contact.email}`} className="text-forge-400 hover:text-white">
+        <span className="mx-3 hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
+        <a href={`mailto:${contact.email}`} className="hidden text-forge-400 hover:text-white sm:inline">
           {contact.email}
         </a>
       </div>

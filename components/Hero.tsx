@@ -1,25 +1,16 @@
-"use client";
+import { BadgeCheck, PhoneIncoming } from "lucide-react";
+import { contact, hero } from "@/lib/site-config";
 
-import { ArrowRight, BadgeCheck, PhoneIncoming } from "lucide-react";
-import { contact, ctaLabels, hero } from "@/lib/site-config";
-import { useDemoModal } from "./demo-modal-context";
-
-const benefitIcons = [PhoneIncoming, BadgeCheck, BadgeCheck, BadgeCheck];
+const benefitIcons = [PhoneIncoming, BadgeCheck, BadgeCheck, BadgeCheck, BadgeCheck];
 
 /**
- * Hero — eyebrow, headline, Call Lucy CTA card, CTAs, benefits. Copy only.
- * The truck visual and the fixed background watermark were both removed
- * 2026-10-30 at Jesse's decision ("Remove both, no truck background")
- * to speed up mobile loading: the truck was a ~167KB embedded image in
- * this file, and the watermark was a fixed element over every page.
- * No background image is used here.
- * 2026-10-30 evening: the Call Lucy number was made the hero's second
- * focal point (after the headline) as a large bordered card, because
- * the old plain-text phone line blended in and was easy to skim past.
+ * Hero — eyebrow, headline, Call Lucy primary CTA, proof strip.
+ * Copy is centralized in lib/site-config.ts (audit Fix 6, Dec 30, 2026):
+ * one primary action (call Lucy live), secondary pricing link, and a
+ * tertiary "how it works" text link. No demo/onboarding CTAs here —
+ * the header keeps Start Onboarding.
  */
 export function Hero() {
-  const { openDemo } = useDemoModal();
-
   return (
     <section id="top" className="bg-blueprint relative overflow-hidden pt-16">
       {/* Ambient glows */}
@@ -37,7 +28,7 @@ export function Hero() {
           </p>
 
           <h1
-            className="mt-6 font-display text-[2.65rem] leading-[1.02] font-black tracking-tight text-white text-balance sm:text-6xl lg:text-[4.35rem]"
+            className="mt-6 font-display text-[2.65rem] leading-[1.02] font-black tracking-tight text-white uppercase text-balance sm:text-6xl lg:text-[4.35rem]"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
             {hero.headlineTop}{" "}
@@ -48,51 +39,32 @@ export function Hero() {
             {hero.subcopy}
           </p>
 
-          <div className="mt-8 rounded-2xl border-2 border-forge-500/60 bg-navy-900/70 p-5 shadow-lg shadow-forge-500/10 sm:p-6">
-            <p className="flex items-center gap-2 text-sm font-bold text-white">
-              <PhoneIncoming size={18} className="shrink-0 text-forge-400" aria-hidden="true" />
-              Call Lucy now to test her live
-            </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={contact.phoneHref}
-              aria-label={`Call Lucy now at ${contact.phone}`}
-              className="mt-2 block text-3xl font-black tracking-tight text-forge-400 hover:text-forge-300 sm:text-[2.75rem] sm:leading-none"
+              aria-label={`Call Lucy live at ${contact.phone}`}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-forge-500 px-7 py-3.5 text-base font-semibold text-slate-900 shadow-xl shadow-forge-500/25 transition-all hover:bg-forge-400 hover:shadow-forge-400/30"
             >
-              {contact.phone}
+              <PhoneIncoming size={18} aria-hidden="true" />
+              Call Lucy live — {contact.phone}
             </a>
-            <p className="mt-2 text-sm font-semibold text-forge-300">
-              Call Lucy and hear her yourself. It&apos;s free.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Talk to Lucy herself — no script, no recording. Leave your details
-              and we&apos;ll get back to you promptly. Prefer email?{" "}
-              <a href={`mailto:${contact.email}`} className="font-semibold text-forge-400 hover:text-white">
-                {contact.email}
-              </a>{" "}
-              for a free demo.
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={openDemo}
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-forge-500 px-7 py-3.5 text-base font-semibold text-slate-900 shadow-xl shadow-forge-500/25 transition-all hover:bg-forge-400 hover:shadow-forge-400/30"
-            >
-              {ctaLabels.requestFreeDemo}
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
-            </button>
             <a
-              href="#how-it-works"
+              href="#pricing"
               className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/30 hover:bg-white/10"
             >
-              {ctaLabels.seeHowItWorks}
+              See pricing
             </a>
           </div>
           <p className="mt-4 text-sm text-slate-400">
-            Ready to sign up?{" "}
-            <a href="/onboarding" className="font-semibold text-forge-400 underline underline-offset-4 hover:text-white">
-              Start Onboarding
+            Free. No script, no sales pitch — just Lucy answering, live.
+            Calls aren&apos;t recorded.
+          </p>
+          <p className="mt-3 text-sm">
+            <a
+              href="#how-it-works"
+              className="font-semibold text-forge-400 underline underline-offset-4 hover:text-white"
+            >
+              How it works <span aria-hidden="true">↓</span>
             </a>
           </p>
 
@@ -115,4 +87,3 @@ export function Hero() {
     </section>
   );
 }
-

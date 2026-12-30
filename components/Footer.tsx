@@ -40,21 +40,29 @@ export function Footer() {
                 {contact.phone}
               </a>
             </div>
-            <a
-              href="https://www.goldback.com/pay-with-goldbacks/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-block rounded-md bg-white p-1.5"
-              aria-label="We accept Goldback — learn more at goldback.com"
-            >
-              <img
-                src={goldbackBadge}
-                alt="We accept Goldback"
-                width={168}
-                height={76}
-                className="h-auto w-[168px]"
-              />
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <a
+                href="https://www.goldback.com/pay-with-goldbacks/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block shrink-0 rounded-md bg-white p-1.5"
+                aria-label="We accept Goldbacks — learn more at goldback.com"
+              >
+                <img
+                  src={goldbackBadge}
+                  alt="We accept Goldbacks — PennForge is a Goldback featured business"
+                  width={168}
+                  height={76}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-[168px]"
+                />
+              </a>
+              <p className="max-w-[12rem] text-sm leading-relaxed text-slate-400">
+                PennForge is a Goldback featured business. We accept
+                Goldbacks by mail or in person.
+              </p>
+            </div>
           </div>
 
           <nav aria-label="Product">
@@ -74,8 +82,33 @@ export function Footer() {
             <h3 className="text-sm font-semibold tracking-wider text-white uppercase">Company</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
+                <a href="/#about-jesse" className="text-slate-400 hover:text-white">
+                  About Jesse
+                </a>
+              </li>
+              <li>
                 <a href="#demo" className="text-slate-400 hover:text-white">
                   Live Demo
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://facebook.com/pennforge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-white"
+                >
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/pennforge"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-white"
+                >
+                  Instagram
                 </a>
               </li>
               <li>

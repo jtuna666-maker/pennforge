@@ -4,7 +4,7 @@ import { Archivo, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import { brand, pricing, seo } from "@/lib/site-config";
+import { brand, contact, faqs, pricing, seo } from "@/lib/site-config";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -20,29 +20,24 @@ const archivo = Archivo({
 });
 
 const title = "PennForge | You do your job. We handle the phones.";
+// Audit Fix 9 wording, under 155 characters so it does not truncate in search results.
 const description =
-  "PennForge is the AI-powered phone receptionist for contractors and home-service businesses. 24/7 call answering, lead capture, and message taking. Never miss another call.";
+  "Lucy, the AI phone receptionist for contractors, answers calls 24/7, takes messages, and emails you a summary after every call. From $199/month.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(seo.canonicalUrl),
   title,
   description,
-  keywords: [
-    "AI receptionist for contractors",
-    "AI answering service for small businesses",
-    "24/7 contractor answering service",
-    "AI phone answering for plumbers",
-    "AI receptionist for HVAC companies",
-    "missed call lead capture",
-  ],
   authors: [{ name: brand.name }],
   creator: brand.name,
   alternates: {
-    canonical: "/",
+    // Canonical home URL, trailing-slash form to match the sitemap.
+    canonical: "https://www.pennforge.app/",
   },
   openGraph: {
     type: "website",
-    url: seo.canonicalUrl,
+    locale: "en_US",
+    url: "https://www.pennforge.app/",
     siteName: seo.siteName,
     title,
     description,
@@ -59,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Structured data: Organization + Product/Offer.
+ * Structured data: Organization + Product/Offers + FAQPage.
  * No review/aggregate-rating schema - PennForge is pre-launch and we do
  * not invent ratings, reviews, or customer counts.
  */
@@ -72,25 +67,68 @@ function JsonLd() {
         name: brand.name,
         slogan: brand.tagline,
         url: seo.canonicalUrl,
+        email: contact.email,
+        telephone: "+1-570-529-9998",
+        founder: { "@type": "Person", name: "Jesse Tunnicliff" },
+        areaServed: "Pennsylvania",
+        sameAs: [
+          "https://facebook.com/pennforge",
+          "https://www.instagram.com/pennforge",
+        ],
       },
       {
         "@type": "Product",
-        name: `${brand.name} Professional`,
+        name: "PennForge — Lucy AI Phone Receptionist",
         description,
         brand: { "@type": "Brand", name: brand.name },
-        offers: {
-          "@type": "Offer",
-          price: pricing.monthlyPrice,
-          priceCurrency: "USD",
-          description: `${pricing.monthlyPrice}/month + $${pricing.setupFee} one-time setup. ${pricing.includedMinutes} AI minutes included; $${pricing.overageRate.toFixed(2)}/min overage.`,
-        },
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Monthly",
+            price: pricing.monthlyPrice,
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: "https://www.pennforge.app/onboarding?plan=monthly",
+            description: `$${pricing.monthlyPrice}/month + $${pricing.setupFee} one-time onboarding. ${pricing.includedMinutes} AI minutes included; $${pricing.overageRate.toFixed(2)}/min overage.`,
+          },
+          {
+            "@type": "Offer",
+            name: "6-Month",
+            price: 1074,
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: "https://www.pennforge.app/onboarding?plan=6-month",
+            description: `$1,074 prepaid for 6 months, onboarding waived. ${pricing.includedMinutes} AI minutes included per month; $${pricing.overageRate.toFixed(2)}/min overage.`,
+          },
+          {
+            "@type": "Offer",
+            name: "Yearly",
+            price: 1990,
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: "https://www.pennforge.app/onboarding?plan=yearly",
+            description: `$1,990 prepaid for 12 months, onboarding waived. ${pricing.includedMinutes} AI minutes included per month; $${pricing.overageRate.toFixed(2)}/min overage.`,
+          },
+        ],
+      },
+      {
+        // Mapped straight from lib/site-config.ts so the schema always
+        // matches the visible FAQ text word for word.
+        "@type": "FAQPage",
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: { "@type": "Answer", text: faq.a },
+        })),
       },
     ],
   };
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

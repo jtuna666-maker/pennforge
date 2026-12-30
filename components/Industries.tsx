@@ -39,7 +39,7 @@ export function Industries() {
             className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
-            Built for Businesses That Can&apos;t Stop Working to Answer the Phone.
+            Built for businesses that can&apos;t stop working to answer the phone.
           </h2>
         </Reveal>
 
@@ -57,7 +57,7 @@ export function Industries() {
                     <Icon size={24} aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-xl font-semibold text-white">{industry.name}</h3>
-                  <p className="mt-2 leading-relaxed text-slate-400">“{industry.useCase}”</p>
+                  <p className="mt-2 leading-relaxed text-slate-400">{industry.useCase}</p>
                 </article>
               </Reveal>
             );

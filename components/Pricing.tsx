@@ -7,7 +7,9 @@ import { Reveal } from "./Reveal";
 
 /**
  * Section H — Pricing. Approved Dec 29, 2026: Monthly anchor plus
- * 6-Month and Yearly prepaid options, buttons to Stripe payment links.
+ * 6-Month and Yearly prepaid options. Buttons go to onboarding with
+ * the plan pre-picked (audit Fix 1); Stripe payment happens after
+ * the setup form is submitted.
  */
 export function Pricing() {
   const { openDemo } = useDemoModal();
@@ -58,8 +60,10 @@ export function Pricing() {
                     {plan.name}
                   </h3>
                   {"badge" in plan && plan.badge ? (
-                    <p className="mt-2 text-center text-sm font-semibold text-forge-400">
-                      {plan.badge}
+                    <p className="mt-2 text-center">
+                      <span className="inline-block rounded-full border border-forge-500/40 bg-forge-500/10 px-3 py-1 text-sm font-semibold text-forge-400">
+                        {plan.badge}
+                      </span>
                     </p>
                   ) : null}
                   <p className="mt-6 text-center">
@@ -84,12 +88,14 @@ export function Pricing() {
                   </div>
                   <a
                     href={plan.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="mt-8 block w-full rounded-xl bg-forge-500 px-7 py-4 text-center text-base font-semibold text-slate-900 shadow-xl shadow-forge-500/25 transition-all hover:bg-forge-400"
                   >
                     {plan.cta}
                   </a>
+                  <p className="mt-3 text-center text-xs leading-relaxed text-slate-400">
+                    2-minute setup form first. You pay after you submit —
+                    nothing is charged on this page.
+                  </p>
                 </div>
               </article>
             </Reveal>
@@ -98,10 +104,36 @@ export function Pricing() {
 
         <Reveal delay={0.15} className="mx-auto mt-10 max-w-3xl text-center">
           <p className="leading-relaxed text-slate-300">
-            Every plan: Lucy answers 24/7, takes the message, transfers urgent
-            calls to you, and emails you a summary after every call. 500 AI
-            minutes a month included; extra minutes $0.20 each. Setup in 2–3
-            business days.
+            Every plan: Lucy answers 24/7, takes the message, emails you a
+            summary after every call, and transfers the urgent calls you
+            define during setup. 500 AI minutes a month included; extra
+            minutes $0.20 each, billed monthly. Setup in 2–3 business days
+            once onboarding and payment are complete.
+          </p>
+          <p className="mt-6 leading-relaxed text-slate-300">
+            Prepaid plans are paid up front and are non-refundable once
+            setup is complete and calls have started. Cancel any time
+            before renewal and you won&apos;t be charged again; service
+            runs to the end of your term. Monthly is month-to-month —
+            cancel with 30 days&apos; notice. Unused minutes don&apos;t
+            roll over.
+          </p>
+          <p className="mt-6 leading-relaxed text-slate-300">
+            <strong className="font-semibold text-white">
+              Now accepting Goldbacks.
+            </strong>{" "}
+            PennForge is a Goldback featured business. You can pay for any
+            plan with Goldbacks by mail or in person — onboarding begins
+            once your payment is received and processed. Prefer card?
+            Stripe checkout works as usual.{" "}
+            <a
+              href="https://www.goldback.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-forge-400 underline underline-offset-4 hover:text-white"
+            >
+              Learn about Goldbacks
+            </a>
           </p>
           <ul className="mx-auto mt-8 grid max-w-2xl gap-x-8 gap-y-3 text-left sm:grid-cols-2">
             {pricing.includes.map((item) => (
@@ -114,9 +146,7 @@ export function Pricing() {
             ))}
           </ul>
           <p className="mt-8 leading-relaxed text-slate-300">
-            Prepaid plans are paid up front and renew at the same price.
-            Cancel before renewal and you won&apos;t be charged again; service
-            runs to the end of your term.
+            Prepaid plans renew at the same price.
           </p>
           <button
             type="button"

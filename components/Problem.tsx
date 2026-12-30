@@ -21,7 +21,7 @@ export function Problem() {
             className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
-            Every Missed Call Could Be a Missed Opportunity.
+            Every missed call could be a missed opportunity.
           </h2>
           <p className="mt-5 text-lg text-slate-300">
             You didn&apos;t get into the trades to run a call center. But every

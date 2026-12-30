@@ -9,10 +9,10 @@ import { Reveal } from "./Reveal";
  * Section E — Live Demo.
  *
  * No scripted transcript, no simulation. Visitors call Lucy herself on
- * (570) 529-9998 — the real AI receptionist, answering around the clock
- * exactly as she would for their business. They can also leave their
- * details with Lucy and Jesse follows up personally, or request a demo
- * through the form / by email.
+ * (570) 529-9998 — the real AI receptionist, answering live (not a
+ * recording). She can talk about PennForge or take their details for
+ * Jesse to follow up personally; a shop's own Lucy greets callers with
+ * that business's name, services, and hours.
  *
  * Kept the `demo` section id so existing links still land here.
  */
@@ -44,13 +44,20 @@ export function DemoPreview() {
             className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
-            Want a live demo of Lucy?
+            Hear Lucy before you hire her.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-            No recordings — you talk to Lucy live. She
-            answers around the clock, exactly as she would for your business.
-            Ask her anything about PennForge, or leave your details and Jesse
-            will personally follow up.
+            Call{" "}
+            <a
+              href={contact.phoneHref}
+              className="font-semibold whitespace-nowrap text-forge-400 hover:text-white"
+            >
+              {contact.phone}
+            </a>{" "}
+            any time. Lucy answers live — not a recording — and can tell
+            you about PennForge or take your details for Jesse to follow
+            up personally. Your shop&apos;s Lucy will greet callers with
+            your business name, services, and hours.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -75,7 +82,8 @@ export function DemoPreview() {
             Prefer email?{" "}
             <a href={`mailto:${contact.email}`} className="font-semibold text-forge-400 hover:text-white">
               {contact.email}
-            </a>
+            </a>{" "}
+            — tell us your trade and town, and Jesse will reply personally.
           </p>
         </Reveal>
       </div>

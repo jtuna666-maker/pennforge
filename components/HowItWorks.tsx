@@ -22,7 +22,7 @@ export function HowItWorks() {
             className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-5xl"
             style={{ fontFamily: "var(--font-archivo)" }}
           >
-            How Lucy Handles Your Calls.
+            How Lucy handles your calls.
           </h2>
           <p className="mt-5 text-lg text-slate-300">
             No new hardware, no app for your customers to download. They call

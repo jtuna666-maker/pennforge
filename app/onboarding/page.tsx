@@ -3,25 +3,36 @@
 // Form inputs stay white with dark text so typed text and placeholders read clearly.
 // "How it works" box stays light (bg-slate-50) with dark text — it was the only readable block before this fix.
 // Stripe step is on the SUCCESS screen: fill in the form, submit, then pay via the live Payment Link.
+// Pricing buttons link here with ?plan=monthly|6-month|yearly to pre-select the plan (still changeable).
+// The summary-email fields are mapped into the existing `messageDestination`
+// payload key, and both acknowledgment checkboxes map into `termsAck`, so the
+// /api/onboarding payload field names are unchanged.
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { SubpageHeader } from "@/components/SubpageHeader";
+
+const REFUND_SENTENCE =
+  "The $99 onboarding fee is non-refundable once setup work has begun. If you cancel before setup work begins, we'll refund it in full.";
 
 const PLAN_OPTIONS = [
   {
+    key: "monthly",
     value: "Monthly — $199/month + $99 onboarding",
     label: "Monthly — $199/month (+ $99 one-time onboarding)",
     href: "https://buy.stripe.com/aFacN4559cD42cC1ONao805",
-    payLabel: "Pay Monthly — $99 setup + $199/month with Stripe",
+    payLabel: "Pay Monthly — $298 due today ($99 setup + $199 first month) with Stripe",
   },
   {
+    key: "6-month",
     value: "6-Month — $1,074 prepaid, onboarding waived",
     label: "6-Month — $1,074 prepaid (works out to $179/month, onboarding waived)",
     href: "https://buy.stripe.com/cNidR80OT32u6sSbpnao806",
     payLabel: "Pay 6-Month — $1,074 with Stripe",
   },
   {
+    key: "yearly",
     value: "Yearly — $1,990 prepaid, onboarding waived",
     label: "Yearly — $1,990 prepaid (2 months free, works out to $165.83/month, onboarding waived)",
     href: "https://buy.stripe.com/28EcN40OTdH8g3sdxvao807",
@@ -29,9 +40,16 @@ const PLAN_OPTIONS = [
   },
 ] as const;
 
-export default function OnboardingPage() {
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function OnboardingForm() {
+  const searchParams = useSearchParams();
+  const planParam = searchParams.get("plan");
+  const preselectedPlan: string =
+    PLAN_OPTIONS.find((option) => option.key === planParam)?.value ?? "";
+
   const [values, setValues] = useState({
-    plan: "",
+    plan: preselectedPlan,
     businessName: "",
     businessType: "",
     serviceArea: "",
@@ -47,19 +65,32 @@ export default function OnboardingPage() {
     commonQuestions: "",
     scheduling: "",
     transferRules: "",
-    messageDestination: "",
+    summaryEmail: "",
+    summaryEmailAlt: "",
     heardAbout: "",
     referredBy: "",
     notes: "",
     company_website: "", // honeypot — must stay empty
   });
+  const [planAck, setPlanAck] = useState(false);
   const [termsAck, setTermsAck] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [error, setError] = useState("");
 
   const inputClass =
     "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400";
   const labelClass = "block text-sm font-semibold text-slate-200 mb-1";
+  const stepClass = "text-xs font-semibold uppercase tracking-wide text-orange-400";
+  const fieldErrorClass = "mt-1 text-sm text-red-300";
+
+  const clearFieldError = (key: string) =>
+    setFieldErrors((errs) => {
+      if (!errs[key]) return errs;
+      const next = { ...errs };
+      delete next[key];
+      return next;
+    });
 
   const set =
     (key: keyof typeof values) =>
@@ -67,21 +98,50 @@ export default function OnboardingPage() {
       e: React.ChangeEvent<
         HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
       >
-    ) => setValues((v) => ({ ...v, [key]: e.target.value }));
+    ) => {
+      clearFieldError(key);
+      setValues((v) => ({ ...v, [key]: e.target.value }));
+    };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    const errors: Record<string, string> = {};
+    if (!values.summaryEmail.trim()) {
+      errors.summaryEmail = "Enter the email where call summaries should go.";
+    } else if (!EMAIL_RE.test(values.summaryEmail.trim())) {
+      errors.summaryEmail = "That summary email doesn't look complete — check the spelling.";
+    }
+    if (values.summaryEmailAlt.trim() && !EMAIL_RE.test(values.summaryEmailAlt.trim())) {
+      errors.summaryEmailAlt = "That second summary email doesn't look complete — check the spelling, or leave it blank.";
+    }
+    if (!planAck) {
+      errors.planAck = "Please tick this box to confirm the plan, price, and refund terms.";
+    }
     if (!termsAck) {
-      setError("Please tick the box confirming you understand the terms.");
+      errors.termsAck = "Please tick this box to confirm you've read the Terms and Privacy Policy.";
+    }
+    setFieldErrors(errors);
+    const firstErrorId = ["summaryEmail", "summaryEmailAlt", "planAck", "termsAck"].find(
+      (id) => errors[id]
+    );
+    if (firstErrorId) {
+      document.getElementById(firstErrorId)?.focus();
       return;
     }
+
     setStatus("submitting");
     try {
+      // Map the email-typed summary fields into the existing payload key.
+      const { summaryEmail, summaryEmailAlt, ...rest } = values;
+      const messageDestination = [summaryEmail.trim(), summaryEmailAlt.trim()]
+        .filter(Boolean)
+        .join(", ");
       const res = await fetch("/api/onboarding", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, termsAck: true }),
+        body: JSON.stringify({ ...rest, messageDestination, termsAck: true }),
       });
       const data = (await res.json()) as { ok: boolean; errors?: string[] };
       if (!res.ok || !data.ok) {
@@ -102,9 +162,11 @@ export default function OnboardingPage() {
           Details received — one step left
         </h1>
         <p className="mt-3 text-slate-300">
-          Thanks — your onboarding details are with Jesse. To start your
-          service, complete payment now for the plan you picked
+          Thanks — your onboarding details are with Jesse. <strong className="text-slate-100">Next step:</strong>{" "}
+          complete payment now for the plan you picked
           {values.plan ? <>: <strong className="text-slate-100">{values.plan}</strong></> : null}.
+          We don&apos;t start setup until payment is complete, and we never
+          see your card number.
         </p>
         <div className="mt-6 flex flex-col items-start gap-3">
           {PLAN_OPTIONS.map((option) => (
@@ -123,12 +185,23 @@ export default function OnboardingPage() {
             </a>
           ))}
         </div>
+        <p className="mt-4 text-sm text-slate-300">
+          <strong className="text-slate-100">Paying with Goldbacks instead of card?</strong>{" "}
+          Don&apos;t pay through Stripe — email{" "}
+          <a href="mailto:jesse@pennforge.app" className="underline">
+            jesse@pennforge.app
+          </a>{" "}
+          and we&apos;ll arrange mail or in-person payment. PennForge is a
+          Goldback featured business; onboarding begins once your payment is
+          received and processed.
+        </p>
         <p className="mt-4 text-sm text-slate-400">
           Every plan includes 500 AI minutes a month; extra minutes are
-          $0.20 each, billed monthly. Prepaid plans renew at the same price —
-          cancel before renewal and service runs to the end of your term.
-          Setup is in 2–3 business days once onboarding
-          and payment are complete. Questions? Call Lucy at{" "}
+          $0.20 each, billed monthly. Prepaid plans are non-refundable once
+          setup is complete and calls have started, and renew at the same
+          price — cancel before renewal and service runs to the end of your
+          term. {REFUND_SENTENCE} Setup is in 2–3 business days once
+          onboarding and payment are complete. Questions? Call Lucy at{" "}
           <a href="tel:+15705299998" className="underline">
             (570) 529-9998
           </a>{" "}
@@ -151,14 +224,19 @@ export default function OnboardingPage() {
         we&apos;ll get you set up in 2–3 business days once onboarding and
         payment are complete.
       </p>
+      <p className="mt-2 text-sm text-slate-400">
+        Takes about 5 minutes. Fields marked * are required. You can change
+        anything later — just email Jesse.
+      </p>
 
       <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
         <p className="font-semibold text-slate-900">How it works</p>
         <ol className="mt-2 list-decimal space-y-1 pl-5">
           <li>Fill in this questionnaire.</li>
           <li>
-            After you submit, complete payment for your chosen plan via
-            Stripe (links on the next screen).
+            After you submit, you&apos;ll pay for your chosen plan securely
+            through Stripe. We don&apos;t start setup until payment is
+            complete, and we never see your card number.
           </li>
           <li>
             We confirm your details, configure your greeting, business
@@ -176,13 +254,16 @@ export default function OnboardingPage() {
           onboarding waived on prepaid. Every plan: 500 AI minutes included,
           $0.20/minute overage billed monthly. Prepaid plans renew at the
           same price; cancel before renewal and service runs to the end of
-          your term. Refunds only before setup is complete and calls start.
-          Unused minutes do not roll over.
+          your term. Prepaid fees are non-refundable once setup is complete
+          and calls have started. {REFUND_SENTENCE} Unused minutes do not
+          roll over.
         </p>
         <p className="mt-2">
           <strong>What Lucy does:</strong> Answers 24/7, greets callers,
           answers common questions about your business, takes name, number,
-          and need, and emails you a summary after every call. Where the law
+          and need, transfers the urgent calls you define during setup, and
+          emails you a summary after every call. She does not book
+          appointments or dispatch work. Where the law
           requires it, she tells callers she is an AI receptionist. PennForge does not record or
           store call audio. PennForge is not an emergency service — callers
           with emergencies are directed to 911.
@@ -191,7 +272,8 @@ export default function OnboardingPage() {
 
       <form onSubmit={onSubmit} className="mt-8 space-y-6">
         <section>
-          <h2 className="text-xl font-semibold text-slate-100">Your plan</h2>
+          <p className={stepClass}>Step 1 of 3 — Your plan &amp; business</p>
+          <h2 className="mt-1 text-xl font-semibold text-slate-100">Your plan</h2>
           <div className="mt-3">
             <label className={labelClass} htmlFor="plan">Choose your plan *</label>
             <select className={inputClass} id="plan" name="plan" required value={values.plan} onChange={set("plan")}>
@@ -204,8 +286,19 @@ export default function OnboardingPage() {
             </select>
             <p className="mt-1 text-xs text-slate-400">
               Same service on every plan — Lucy answers 24/7, takes the
-              message, transfers urgent calls, and emails you a summary after
-              every call. You pay on the next screen after submitting.
+              message, transfers the urgent calls you define during setup, and
+              emails you a summary after every call. You pay on the next
+              screen after submitting.
+            </p>
+            <p className="mt-1 text-xs text-slate-400">
+              Due today after you submit: Monthly $298 ($199 + $99 onboarding)
+              · 6-Month $1,074 · Yearly $1,990. Onboarding waived on prepaid.
+            </p>
+            <p className="mt-1 text-xs text-slate-400">
+              Paying with Goldbacks instead of card? Submit this form, then
+              email jesse@pennforge.app and we&apos;ll arrange mail or
+              in-person payment. Setup begins after payment is received and
+              processed.
             </p>
           </div>
         </section>
@@ -215,11 +308,11 @@ export default function OnboardingPage() {
           <div className="mt-3 space-y-4">
             <div>
               <label className={labelClass} htmlFor="businessName">Business name *</label>
-              <input className={inputClass} id="businessName" name="businessName" required value={values.businessName} onChange={set("businessName")} />
+              <input className={inputClass} id="businessName" name="businessName" autoComplete="organization" required value={values.businessName} onChange={set("businessName")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="businessType">Type of business *</label>
-              <select className={inputClass} id="businessType" name="businessType" required value={values.businessType} onChange={set("businessType")}>
+              <select className={inputClass} id="businessType" name="businessType" autoComplete="off" required value={values.businessType} onChange={set("businessType")}>
                 <option value="">Choose one…</option>
                 <option>Plumbing</option>
                 <option>HVAC</option>
@@ -232,11 +325,11 @@ export default function OnboardingPage() {
             </div>
             <div>
               <label className={labelClass} htmlFor="serviceArea">Towns / service area</label>
-              <input className={inputClass} id="serviceArea" name="serviceArea" placeholder="e.g. Troy, Canton, Wellsboro" value={values.serviceArea} onChange={set("serviceArea")} />
+              <input className={inputClass} id="serviceArea" name="serviceArea" autoComplete="off" placeholder="e.g. Troy, Canton, Wellsboro" value={values.serviceArea} onChange={set("serviceArea")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="services">Services you offer *</label>
-              <textarea className={inputClass} id="services" name="services" rows={3} required placeholder="List the main services callers ask about" value={values.services} onChange={set("services")} />
+              <textarea className={inputClass} id="services" name="services" autoComplete="off" rows={3} required placeholder="List the main services callers ask about" value={values.services} onChange={set("services")} />
             </div>
           </div>
         </section>
@@ -246,29 +339,30 @@ export default function OnboardingPage() {
           <div className="mt-3 space-y-4">
             <div>
               <label className={labelClass} htmlFor="contactName">Your name *</label>
-              <input className={inputClass} id="contactName" name="contactName" required value={values.contactName} onChange={set("contactName")} />
+              <input className={inputClass} id="contactName" name="contactName" autoComplete="name" required value={values.contactName} onChange={set("contactName")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="contactPhone">Phone *</label>
-              <input className={inputClass} id="contactPhone" name="contactPhone" type="tel" required value={values.contactPhone} onChange={set("contactPhone")} />
+              <input className={inputClass} id="contactPhone" name="contactPhone" type="tel" autoComplete="tel" inputMode="tel" required value={values.contactPhone} onChange={set("contactPhone")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="contactEmail">Email *</label>
-              <input className={inputClass} id="contactEmail" name="contactEmail" type="email" required value={values.contactEmail} onChange={set("contactEmail")} />
+              <input className={inputClass} id="contactEmail" name="contactEmail" type="email" autoComplete="email" inputMode="email" required value={values.contactEmail} onChange={set("contactEmail")} />
             </div>
           </div>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-slate-100">Your phone number</h2>
+          <p className={stepClass}>Step 2 of 3 — Phone &amp; hours</p>
+          <h2 className="mt-1 text-xl font-semibold text-slate-100">Your phone number</h2>
           <div className="mt-3 space-y-4">
             <div>
               <label className={labelClass} htmlFor="currentNumber">Current business number *</label>
-              <input className={inputClass} id="currentNumber" name="currentNumber" type="tel" required value={values.currentNumber} onChange={set("currentNumber")} />
+              <input className={inputClass} id="currentNumber" name="currentNumber" type="tel" autoComplete="tel" inputMode="tel" required value={values.currentNumber} onChange={set("currentNumber")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="numberChoice">How do you want to use it? *</label>
-              <select className={inputClass} id="numberChoice" name="numberChoice" required value={values.numberChoice} onChange={set("numberChoice")}>
+              <select className={inputClass} id="numberChoice" name="numberChoice" autoComplete="off" required value={values.numberChoice} onChange={set("numberChoice")}>
                 <option value="">Choose one…</option>
                 <option>Keep my number and forward it to PennForge</option>
                 <option>Use a new PennForge number instead</option>
@@ -283,28 +377,29 @@ export default function OnboardingPage() {
           <div className="mt-3 space-y-4">
             <div>
               <label className={labelClass} htmlFor="hours">Business hours *</label>
-              <textarea className={inputClass} id="hours" name="hours" rows={2} required placeholder="e.g. Mon–Fri 8–4, Sat 8–12" value={values.hours} onChange={set("hours")} />
+              <textarea className={inputClass} id="hours" name="hours" autoComplete="off" rows={2} required placeholder="e.g. Mon–Fri 8–4, Sat 8–12" value={values.hours} onChange={set("hours")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="afterHours">What should happen after hours?</label>
-              <textarea className={inputClass} id="afterHours" name="afterHours" rows={2} placeholder="e.g. Take a message for everything, or transfer urgent calls" value={values.afterHours} onChange={set("afterHours")} />
+              <textarea className={inputClass} id="afterHours" name="afterHours" autoComplete="off" rows={2} placeholder="e.g. Take a message for everything, or transfer urgent calls" value={values.afterHours} onChange={set("afterHours")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="greeting">Greeting wording you want</label>
-              <textarea className={inputClass} id="greeting" name="greeting" rows={2} placeholder="e.g. Thanks for calling [Business Name], how can I help?" value={values.greeting} onChange={set("greeting")} />
+              <textarea className={inputClass} id="greeting" name="greeting" autoComplete="off" rows={2} placeholder="e.g. Thanks for calling [Business Name], how can I help?" value={values.greeting} onChange={set("greeting")} />
               <p className="mt-1 text-xs text-slate-400">
                 This is wording only — the voice stays the same, it does not sound like you.
               </p>
             </div>
             <div>
               <label className={labelClass} htmlFor="commonQuestions">Common questions callers ask, and your answers</label>
-              <textarea className={inputClass} id="commonQuestions" name="commonQuestions" rows={4} placeholder="e.g. Do you do emergency calls? Yes, 24-hour emergency… / What areas do you cover?…" value={values.commonQuestions} onChange={set("commonQuestions")} />
+              <textarea className={inputClass} id="commonQuestions" name="commonQuestions" autoComplete="off" rows={4} placeholder="e.g. Do you do emergency calls? Yes, 24-hour emergency… / What areas do you cover?…" value={values.commonQuestions} onChange={set("commonQuestions")} />
             </div>
           </div>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-slate-100">How you handle appointments, transfers &amp; messages</h2>
+          <p className={stepClass}>Step 3 of 3 — Call handling</p>
+          <h2 className="mt-1 text-xl font-semibold text-slate-100">How you handle appointments, transfers &amp; messages</h2>
           <div className="mt-3 space-y-4">
             <div>
               <label className={labelClass} htmlFor="scheduling">How does scheduling work for you?</label>
@@ -312,15 +407,57 @@ export default function OnboardingPage() {
                 Lucy doesn&apos;t book appointments. She writes down what the
                 caller wants, and you call back to set the time.
               </p>
-              <textarea className={inputClass} id="scheduling" name="scheduling" rows={2} placeholder="e.g. We take appointment requests and confirm by phone, we use [calendar system], we don't book by phone" value={values.scheduling} onChange={set("scheduling")} />
+              <textarea className={inputClass} id="scheduling" name="scheduling" autoComplete="off" rows={2} placeholder="e.g. Lucy takes the request and preferred times; we call back to confirm. We use Google Calendar." value={values.scheduling} onChange={set("scheduling")} />
             </div>
             <div>
               <label className={labelClass} htmlFor="transferRules">When should Lucy pass a call to a real person?</label>
-              <textarea className={inputClass} id="transferRules" name="transferRules" rows={2} placeholder="e.g. Transfer urgent leaks / no-heat calls to [name/number], take a message for everything else" value={values.transferRules} onChange={set("transferRules")} />
+              <textarea className={inputClass} id="transferRules" name="transferRules" autoComplete="off" rows={2} placeholder="e.g. Transfer urgent leaks / no-heat calls to [name/number], take a message for everything else" value={values.transferRules} onChange={set("transferRules")} />
             </div>
             <div>
-              <label className={labelClass} htmlFor="messageDestination">Where should call summaries go? *</label>
-              <input className={inputClass} id="messageDestination" name="messageDestination" required placeholder="Name + email for call summaries" value={values.messageDestination} onChange={set("messageDestination")} />
+              <label className={labelClass} htmlFor="summaryEmail">Summary email *</label>
+              <input
+                className={inputClass}
+                id="summaryEmail"
+                name="summaryEmail"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                placeholder="you@yourbusiness.com"
+                aria-describedby={fieldErrors.summaryEmail ? "summaryEmail-help summaryEmail-error" : "summaryEmail-help"}
+                aria-invalid={fieldErrors.summaryEmail ? true : undefined}
+                value={values.summaryEmail}
+                onChange={set("summaryEmail")}
+              />
+              <p id="summaryEmail-help" className="mt-1 text-xs text-slate-400">
+                Lucy emails every call summary here. Double-check spelling —
+                this is where your leads land.
+              </p>
+              {fieldErrors.summaryEmail ? (
+                <p id="summaryEmail-error" role="alert" className={fieldErrorClass}>
+                  {fieldErrors.summaryEmail}
+                </p>
+              ) : null}
+            </div>
+            <div>
+              <label className={labelClass} htmlFor="summaryEmailAlt">Also send summaries to</label>
+              <input
+                className={inputClass}
+                id="summaryEmailAlt"
+                name="summaryEmailAlt"
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                placeholder="Optional second email"
+                aria-describedby={fieldErrors.summaryEmailAlt ? "summaryEmailAlt-error" : undefined}
+                aria-invalid={fieldErrors.summaryEmailAlt ? true : undefined}
+                value={values.summaryEmailAlt}
+                onChange={set("summaryEmailAlt")}
+              />
+              {fieldErrors.summaryEmailAlt ? (
+                <p id="summaryEmailAlt-error" role="alert" className={fieldErrorClass}>
+                  {fieldErrors.summaryEmailAlt}
+                </p>
+              ) : null}
             </div>
           </div>
         </section>
@@ -331,7 +468,7 @@ export default function OnboardingPage() {
           <div className="mt-3 space-y-4">
             <div>
               <label className={labelClass} htmlFor="heardAbout">How did you hear about PennForge?</label>
-              <select className={inputClass} id="heardAbout" name="heardAbout" value={values.heardAbout} onChange={set("heardAbout")}>
+              <select className={inputClass} id="heardAbout" name="heardAbout" autoComplete="off" value={values.heardAbout} onChange={set("heardAbout")}>
                 <option value="">Choose one…</option>
                 <option>Google search</option>
                 <option>Facebook</option>
@@ -343,7 +480,7 @@ export default function OnboardingPage() {
             {values.heardAbout === "Referred by someone" ? (
               <div>
                 <label className={labelClass} htmlFor="referredBy">Who referred you?</label>
-                <input className={inputClass} id="referredBy" name="referredBy" placeholder="Name of the person or business who sent you" value={values.referredBy} onChange={set("referredBy")} />
+                <input className={inputClass} id="referredBy" name="referredBy" autoComplete="off" placeholder="Name of the person or business who sent you" value={values.referredBy} onChange={set("referredBy")} />
               </div>
             ) : null}
           </div>
@@ -353,24 +490,65 @@ export default function OnboardingPage() {
           <h2 className="text-xl font-semibold text-slate-100">Anything else?</h2>
           <div className="mt-3">
             <label className={labelClass} htmlFor="notes">Notes for Jesse</label>
-            <textarea className={inputClass} id="notes" name="notes" rows={3} value={values.notes} onChange={set("notes")} />
+            <textarea className={inputClass} id="notes" name="notes" autoComplete="off" rows={3} value={values.notes} onChange={set("notes")} />
           </div>
           <label className="mt-4 flex items-start gap-2 text-sm text-slate-300">
-            <input type="checkbox" name="termsAck" required className="mt-1" checked={termsAck} onChange={(e) => setTermsAck(e.target.checked)} />
+            <input
+              type="checkbox"
+              id="planAck"
+              name="planAck"
+              className="mt-1"
+              aria-describedby={fieldErrors.planAck ? "planAck-error" : undefined}
+              aria-invalid={fieldErrors.planAck ? true : undefined}
+              checked={planAck}
+              onChange={(e) => {
+                clearFieldError("planAck");
+                setPlanAck(e.target.checked);
+              }}
+            />
             <span>
               I understand the plan I picked above (Monthly $199/month + $99
               onboarding, or prepaid 6-Month $1,074 / Yearly $1,990 with
               onboarding waived), 500 minutes included, extra minutes
-              $0.20 each billed monthly, prepaid renews at the same price and
-              is non-refundable once setup is complete and calls start, and
-              that Lucy is an AI receptionist who
-              emails you a summary after every call — PennForge does not record call audio
-              and is not an emergency service. I have read the{" "}
+              $0.20 each billed monthly, and prepaid renews at the same price
+              and is non-refundable once setup is complete and calls have
+              started. {REFUND_SENTENCE}
+            </span>
+          </label>
+          {fieldErrors.planAck ? (
+            <p id="planAck-error" role="alert" className={fieldErrorClass}>
+              {fieldErrors.planAck}
+            </p>
+          ) : null}
+          <label className="mt-4 flex items-start gap-2 text-sm text-slate-300">
+            <input
+              type="checkbox"
+              id="termsAck"
+              name="termsAck"
+              className="mt-1"
+              aria-describedby={fieldErrors.termsAck ? "termsAck-error" : undefined}
+              aria-invalid={fieldErrors.termsAck ? true : undefined}
+              checked={termsAck}
+              onChange={(e) => {
+                clearFieldError("termsAck");
+                setTermsAck(e.target.checked);
+              }}
+            />
+            <span>
+              I have read the{" "}
               <a href="/terms-of-service" className="underline">Terms of Service</a>{" "}
               and{" "}
               <a href="/privacy-policy" className="underline">Privacy Policy</a>.
+              I understand Lucy is an AI receptionist, PennForge does not
+              record call audio, and PennForge is not an emergency service —
+              emergencies go to 911.
             </span>
           </label>
+          {fieldErrors.termsAck ? (
+            <p id="termsAck-error" role="alert" className={fieldErrorClass}>
+              {fieldErrors.termsAck}
+            </p>
+          ) : null}
           {/* Honeypot — hidden from humans, bots fill it */}
           <input
             type="text"
@@ -408,3 +586,18 @@ export default function OnboardingPage() {
   );
 }
 
+export default function OnboardingPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-3xl px-4 py-12">
+          <SubpageHeader />
+          <h1 className="text-3xl font-bold text-white">Start Onboarding</h1>
+          <p className="mt-3 text-slate-300">Loading the onboarding form…</p>
+        </main>
+      }
+    >
+      <OnboardingForm />
+    </Suspense>
+  );
+}

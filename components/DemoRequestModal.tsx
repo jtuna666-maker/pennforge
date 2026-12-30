@@ -271,11 +271,10 @@ export function DemoRequestModal() {
         ) : (
           <>
             <h2 id="demo-modal-title" className="pr-8 text-2xl font-bold text-white">
-              Request a Free Demo
+              Request a callback from Jesse
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Tell us about your business and we&apos;ll show you how PennForge
-              handles calls like yours.
+              Leave your details and Jesse will personally call you back. No obligation.
             </p>
 
             {errorList.length > 0 && (
@@ -481,7 +480,7 @@ export function DemoRequestModal() {
                     Sending…
                   </>
                 ) : (
-                  "Request My Free Demo"
+                  "Request My Callback"
                 )}
               </button>
               <p className="text-center text-xs text-slate-500">

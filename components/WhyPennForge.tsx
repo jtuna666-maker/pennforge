@@ -43,10 +43,11 @@ export function WhyPennForge() {
                 {ctaLabels.requestFreeDemo}
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
               </button>
-            </Reveal>
+              </Reveal>
           </div>
 
-          <ul className="space-y-4">
+          <div>
+            <ul className="space-y-4">
             {whyPennForge.points.map((point, i) => (
               <li key={point.title}>
                 <Reveal delay={0.06 * i}>
@@ -67,6 +68,18 @@ export function WhyPennForge() {
               </li>
             ))}
           </ul>
+
+          <Reveal delay={0.15}>
+            <article className="mt-4 rounded-2xl border border-forge-500/40 bg-forge-500/10 p-6">
+              <h3 className="text-lg font-semibold text-white">
+                {whyPennForge.roi.title}
+              </h3>
+              <p className="mt-1.5 leading-relaxed text-slate-300">
+                {whyPennForge.roi.body}
+              </p>
+            </article>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>
