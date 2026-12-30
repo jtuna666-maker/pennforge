@@ -90,6 +90,10 @@ export default function PrivacyPolicy() {
             <li>
               Analytics data from Google Analytics (see Section 3)
             </li>
+            <li>
+              If you arrive through a partner/affiliate link, a referral
+              cookie that identifies the partner who sent you (see Section 3)
+            </li>
           </ul>
         </section>
 
@@ -142,6 +146,14 @@ export default function PrivacyPolicy() {
               measures website visits (pages viewed, approximate location,
               device/browser) so we can improve the site. It does not receive
               caller information or call content.
+            </li>
+            <li>
+              <strong className="text-slate-200">Affiliate tracking (Affitor):</strong>{" "}
+              if you arrive through a partner link, Affitor sets a referral
+              cookie and receives the click identifier and, when you submit
+              onboarding, your email address, so the partner who referred you
+              can be credited. It does not receive caller information or call
+              content.
             </li>
           </ul>
           <p className="mt-3 leading-relaxed text-slate-300">

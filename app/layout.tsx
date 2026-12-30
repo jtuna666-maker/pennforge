@@ -157,6 +157,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   gtag('js', new Date());
   gtag('config', 'G-XBEHCRG1LC');`}
         </Script>
+        <Script
+          src="https://affitor.com/tracker.js"
+          data-program-id="1601"
+          strategy="afterInteractive"
+        />
         <Script id="datamoon-pixel" strategy="afterInteractive">
           {`(function(s, p, i, c, e) {
     s[e] = s[e] || function() { (s[e].a = s[e].a || []).push(arguments); };

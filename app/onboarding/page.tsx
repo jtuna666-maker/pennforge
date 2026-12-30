@@ -42,6 +42,28 @@ const PLAN_OPTIONS = [
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Affitor partner attribution: tracker.js sets affitor_click / affitor_code
+// cookies when a visitor arrives via a partner link (?via=code).
+function readCookie(name: string): string {
+  if (typeof document === "undefined") return "";
+  const match = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith(`${name}=`));
+  if (!match) return "";
+  try {
+    return decodeURIComponent(match.slice(name.length + 1)).trim();
+  } catch {
+    return "";
+  }
+}
+
+// Stripe client_reference_id only allows letters, numbers, dashes, underscores.
+function stripePaymentHref(href: string, partnerCode: string): string {
+  if (!/^[A-Za-z0-9_-]{1,200}$/.test(partnerCode)) return href;
+  const sep = href.includes("?") ? "&" : "?";
+  return `${href}${sep}client_reference_id=${encodeURIComponent(partnerCode)}`;
+}
+
 function OnboardingForm() {
   const searchParams = useSearchParams();
   const planParam = searchParams.get("plan");
@@ -76,6 +98,7 @@ function OnboardingForm() {
   const [termsAck, setTermsAck] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [partnerCode, setPartnerCode] = useState("");
   const [error, setError] = useState("");
 
   const inputClass =
@@ -138,10 +161,20 @@ function OnboardingForm() {
       const messageDestination = [summaryEmail.trim(), summaryEmailAlt.trim()]
         .filter(Boolean)
         .join(", ");
+      const affitorClick = readCookie("affitor_click");
+      const affitorCode =
+        readCookie("affitor_code") || (searchParams.get("via") ?? "").trim();
+      setPartnerCode(affitorCode);
       const res = await fetch("/api/onboarding", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...rest, messageDestination, termsAck: true }),
+        body: JSON.stringify({
+          ...rest,
+          messageDestination,
+          termsAck: true,
+          affitorClick,
+          affitorCode,
+        }),
       });
       const data = (await res.json()) as { ok: boolean; errors?: string[] };
       if (!res.ok || !data.ok) {
@@ -172,7 +205,7 @@ function OnboardingForm() {
           {PLAN_OPTIONS.map((option) => (
             <a
               key={option.value}
-              href={option.href}
+              href={stripePaymentHref(option.href, partnerCode)}
               target="_blank"
               rel="noopener noreferrer"
               className={

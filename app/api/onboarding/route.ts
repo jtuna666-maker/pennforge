@@ -27,6 +27,8 @@ type OnboardingBody = {
   referredBy?: unknown;
   notes?: unknown;
   termsAck?: unknown;
+  affitorClick?: unknown;
+  affitorCode?: unknown;
   company_website?: unknown; // honeypot
 };
 
@@ -83,6 +85,37 @@ function validate(body: OnboardingBody): string[] {
   }
   if (str(body.contactEmail).length > 254) errors.push("Email is too long.");
   return errors;
+}
+
+/**
+ * Affitor lead tracking (partner attribution). Non-blocking by design:
+ * skips silently when AFFITOR_API_KEY is not configured or no partner
+ * click/code was captured, and any failure is swallowed so onboarding
+ * and the Resend email are never affected.
+ */
+async function reportAffitorLead(body: OnboardingBody): Promise<void> {
+  const affitorKey = process.env.AFFITOR_API_KEY;
+  const clickId = str(body.affitorClick).slice(0, 200);
+  const code = str(body.affitorCode).slice(0, 200);
+  const email = str(body.contactEmail);
+  if (!affitorKey || (!clickId && !code) || !EMAIL_RE.test(email)) return;
+  try {
+    await fetch("https://affitor.com/api/v1/leads", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${affitorKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...(clickId ? { click_id: clickId } : { code }),
+        email,
+      }),
+      signal: AbortSignal.timeout(5000),
+      cache: "no-store",
+    });
+  } catch {
+    // Tracking must never break onboarding.
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -183,6 +216,7 @@ export async function POST(req: NextRequest) {
     ) {
       throw new Error("Email delivery failed");
     }
+    await reportAffitorLead(body);
     return NextResponse.json({ ok: true, mode: "production" });
   } catch {
     return NextResponse.json(
