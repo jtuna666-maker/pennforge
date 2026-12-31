@@ -17,6 +17,8 @@ type OnboardingBody = {
   currentNumber?: unknown;
   numberChoice?: unknown;
   hours?: unknown;
+  appointmentHours?: unknown;
+  holidaysOpen?: unknown;
   afterHours?: unknown;
   greeting?: unknown;
   commonQuestions?: unknown;
@@ -33,6 +35,39 @@ type OnboardingBody = {
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+const DAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
+const DAY_LABELS: Record<(typeof DAY_KEYS)[number], string> = {
+  mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday",
+  fri: "Friday", sat: "Saturday", sun: "Sunday",
+};
+
+// Per-shop appointment hours from onboarding (Jesse, Dec 31, 2026):
+// { mon: ["08:00", "17:00"] | null, ... } — null = closed that day.
+function appointmentHours(
+  v: unknown
+): Record<string, [string, string] | null> | null {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const raw = v as Record<string, unknown>;
+  const out: Record<string, [string, string] | null> = {};
+  for (const day of DAY_KEYS) {
+    const entry = raw[day];
+    if (entry === null || entry === undefined) {
+      out[day] = null;
+      continue;
+    }
+    if (
+      !Array.isArray(entry) || entry.length !== 2 ||
+      typeof entry[0] !== "string" || typeof entry[1] !== "string" ||
+      !TIME_RE.test(entry[0]) || !TIME_RE.test(entry[1]) ||
+      entry[0] >= entry[1]
+    ) {
+      return null;
+    }
+    out[day] = [entry[0], entry[1]];
+  }
+  return out;
+}
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
@@ -51,6 +86,13 @@ function validate(body: OnboardingBody): string[] {
     errors.push("A valid current business number is required.");
   if (!str(body.numberChoice)) errors.push("Please choose how to use your number.");
   if (!str(body.hours)) errors.push("Business hours are required.");
+  const apptHours = appointmentHours(body.appointmentHours);
+  if (!apptHours)
+    errors.push("Please set appointment hours for each day (or Closed).");
+  else if (DAY_KEYS.every((d) => apptHours[d] === null))
+    errors.push("At least one day must be open for appointments.");
+  if (typeof body.holidaysOpen !== "boolean")
+    errors.push("Please choose open or closed on federal holidays.");
   if (!str(body.messageDestination))
     errors.push("Please say where call summaries should go.");
   if (body.termsAck !== true)
@@ -183,6 +225,12 @@ export async function POST(req: NextRequest) {
     `Number choice: ${str(body.numberChoice)}`,
     "",
     `Hours: ${str(body.hours)}`,
+    `Appointment hours: ${DAY_KEYS.map((d) => {
+      const h = appointmentHours(body.appointmentHours)?.[d];
+      return `${DAY_LABELS[d]} ${h ? `${h[0]}-${h[1]}` : "closed"}`;
+    }).join(", ")}`,
+    `Federal holidays: ${body.holidaysOpen === true ? "OPEN for appointments (normal hours)" : "CLOSED — no appointments"}`,
+    `Booking config for customers.json: "hours": ${JSON.stringify(appointmentHours(body.appointmentHours))}, "holidays_open": ${body.holidaysOpen === true}`,
     `After hours: ${str(body.afterHours) || "Not provided"}`,
     `Greeting wording: ${str(body.greeting) || "Not provided"}`,
     `Common questions: ${str(body.commonQuestions) || "Not provided"}`,

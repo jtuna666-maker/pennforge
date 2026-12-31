@@ -66,12 +66,34 @@ function stripePaymentHref(href: string, partnerCode: string): string {
   return `${href}${sep}client_reference_id=${encodeURIComponent(partnerCode)}`;
 }
 
+const DAY_FIELDS = [
+  { key: "mon", label: "Monday" },
+  { key: "tue", label: "Tuesday" },
+  { key: "wed", label: "Wednesday" },
+  { key: "thu", label: "Thursday" },
+  { key: "fri", label: "Friday" },
+  { key: "sat", label: "Saturday" },
+  { key: "sun", label: "Sunday" },
+] as const;
+
+type DayKey = (typeof DAY_FIELDS)[number]["key"];
+type DayHours = { closed: boolean; open: string; close: string };
+
+const DEFAULT_APPOINTMENT_HOURS: Record<DayKey, DayHours> = {
+  mon: { closed: false, open: "08:00", close: "17:00" },
+  tue: { closed: false, open: "08:00", close: "17:00" },
+  wed: { closed: false, open: "08:00", close: "17:00" },
+  thu: { closed: false, open: "08:00", close: "17:00" },
+  fri: { closed: false, open: "08:00", close: "17:00" },
+  sat: { closed: true, open: "08:00", close: "12:00" },
+  sun: { closed: true, open: "08:00", close: "12:00" },
+};
+
 function OnboardingForm() {
   const searchParams = useSearchParams();
   const planParam = searchParams.get("plan");
   const preselectedPlan: string =
     PLAN_OPTIONS.find((option) => option.key === planParam)?.value ?? "";
-
   const [values, setValues] = useState({
     plan: preselectedPlan,
     businessName: "",
@@ -84,6 +106,7 @@ function OnboardingForm() {
     currentNumber: "",
     numberChoice: "",
     hours: "",
+    holidaysOpen: "closed",
     afterHours: "",
     greeting: "",
     commonQuestions: "",
@@ -97,6 +120,8 @@ function OnboardingForm() {
     company_website: "", // honeypot — must stay empty
   });
   const [planAck, setPlanAck] = useState(false);
+  const [appointmentHours, setAppointmentHours] =
+    useState<Record<DayKey, DayHours>>(DEFAULT_APPOINTMENT_HOURS);
   const [termsAck, setTermsAck] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -189,6 +214,15 @@ function OnboardingForm() {
         body: JSON.stringify({
           ...rest,
           messageDestination,
+          appointmentHours: Object.fromEntries(
+            DAY_FIELDS.map(({ key }) => [
+              key,
+              appointmentHours[key].closed
+                ? null
+                : [appointmentHours[key].open, appointmentHours[key].close],
+            ])
+          ),
+          holidaysOpen: values.holidaysOpen === "open",
           termsAck: true,
           affitorClick,
           affitorCode,
@@ -430,6 +464,78 @@ function OnboardingForm() {
               <label className={labelClass} htmlFor="hours">Business hours *</label>
               <textarea className={inputClass} id="hours" name="hours" autoComplete="off" rows={2} required placeholder="e.g. Mon–Fri 8–4, Sat 8–12" value={values.hours} onChange={set("hours")} />
             </div>
+            <fieldset>
+              <legend className={labelClass}>
+                Appointment hours for each day *
+              </legend>
+              <p className="mb-2 text-xs text-slate-400">
+                If appointment booking is turned on for your shop, Lucy
+                only offers times inside these hours. Tick Closed for
+                days you take no appointments.
+              </p>
+              <div className="space-y-2">
+                {DAY_FIELDS.map(({ key, label }) => (
+                  <div key={key} className="flex flex-wrap items-center gap-2">
+                    <span className="w-24 text-sm text-slate-200">{label}</span>
+                    <label className="flex items-center gap-1 text-sm text-slate-300">
+                      <input
+                        type="checkbox"
+                        checked={appointmentHours[key].closed}
+                        onChange={(e) =>
+                          setAppointmentHours((h) => ({
+                            ...h,
+                            [key]: { ...h[key], closed: e.target.checked },
+                          }))
+                        }
+                      />
+                      Closed
+                    </label>
+                    <input
+                      type="time"
+                      aria-label={`${label} opening time`}
+                      className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-900 disabled:opacity-50"
+                      disabled={appointmentHours[key].closed}
+                      required={!appointmentHours[key].closed}
+                      value={appointmentHours[key].open}
+                      onChange={(e) =>
+                        setAppointmentHours((h) => ({
+                          ...h,
+                          [key]: { ...h[key], open: e.target.value },
+                        }))
+                      }
+                    />
+                    <span className="text-slate-400">to</span>
+                    <input
+                      type="time"
+                      aria-label={`${label} closing time`}
+                      className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-900 disabled:opacity-50"
+                      disabled={appointmentHours[key].closed}
+                      required={!appointmentHours[key].closed}
+                      value={appointmentHours[key].close}
+                      onChange={(e) =>
+                        setAppointmentHours((h) => ({
+                          ...h,
+                          [key]: { ...h[key], close: e.target.value },
+                        }))
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+            <div>
+              <label className={labelClass} htmlFor="holidaysOpen">
+                Appointments on federal holidays? *
+              </label>
+              <select className={inputClass} id="holidaysOpen" name="holidaysOpen" required value={values.holidaysOpen} onChange={set("holidaysOpen")}>
+                <option value="closed">Closed on federal holidays — no appointments</option>
+                <option value="open">Open on federal holidays — normal hours for that day</option>
+              </select>
+              <p className="mt-1 text-xs text-slate-400">
+                Your choice, per shop. Closed is the safer default for
+                most shops.
+              </p>
+            </div>
             <div>
               <label className={labelClass} htmlFor="afterHours">What should happen after hours?</label>
               <textarea className={inputClass} id="afterHours" name="afterHours" autoComplete="off" rows={2} placeholder="e.g. Take a message for everything, or transfer urgent calls" value={values.afterHours} onChange={set("afterHours")} />
@@ -455,8 +561,9 @@ function OnboardingForm() {
             <div>
               <label className={labelClass} htmlFor="scheduling">How does scheduling work for you?</label>
               <p className="mb-1 text-xs text-slate-400">
-                Lucy doesn&apos;t book appointments. She writes down what the
-                caller wants, and you call back to set the time.
+                Tell us how scheduling works today. Appointment hours
+                and your holiday choice above are what Lucy follows if
+                booking is turned on for your shop.
               </p>
               <textarea className={inputClass} id="scheduling" name="scheduling" autoComplete="off" rows={2} placeholder="e.g. Lucy takes the request and preferred times; we call back to confirm. We use Google Calendar." value={values.scheduling} onChange={set("scheduling")} />
             </div>
