@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
           PennForge Privacy Policy
         </h1>
         <p className="mt-4 text-sm text-slate-400">
-          Effective date: December 30, 2026
+          Effective date: January 1, 2027
         </p>
         <p className="mt-2 text-sm text-slate-400">
           PennForge is operated by Jesse Tunnicliff, sole proprietor, Troy,
@@ -189,12 +189,51 @@ export default function PrivacyPolicy() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">6. Data retention</h2>
+          <h2 className="text-xl font-bold text-white">
+            6. Google Calendar (appointment booking)
+          </h2>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            Appointment booking is optional. If you connect your Google
+            Calendar, PennForge accesses your calendar only to provide booking:
+          </p>
+          <ul className="mt-2 list-disc space-y-2 pl-6 leading-relaxed text-slate-300">
+            <li>
+              We check your free/busy times so Lucy only offers appointment
+              slots that are actually open.
+            </li>
+            <li>
+              When a caller books, Lucy creates an appointment event on your
+              calendar with the caller&apos;s name, callback number, and reason
+              for the visit.
+            </li>
+          </ul>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            We do not use your Google Calendar data for advertising, and we do
+            not sell it or share it with anyone else. We do not use Google
+            Calendar data to train AI models. Your calendar connection token is
+            stored encrypted on our server.
+          </p>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            You can disconnect Google Calendar at any time from your Google
+            Account permissions page, or by contacting{" "}
+            <a href="mailto:jesse@pennforge.app" className="underline">jesse@pennforge.app</a>.
+            Disconnecting stops booking and we delete the stored connection
+            token.
+          </p>
+          <p className="mt-3 leading-relaxed text-slate-300">
+            PennForge&apos;s use and transfer of information received from
+            Google APIs will adhere to the Google API Services User Data
+            Policy, including the Limited Use requirements.
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-bold text-white">7. Data retention</h2>
           <p className="mt-3 leading-relaxed text-slate-300">
             We keep information only as long as needed to provide the service
             and for a reasonable period afterward, for example to handle
             billing questions. You may ask us to delete your information (see
-            Section 8); we will honor deletion requests except where the law
+            Section 9); we will honor deletion requests except where the law
             requires us to keep something. Note that call records held by our
             phone provider follow the provider’s own retention period (see
             Section 5), which PennForge does not control.
@@ -203,12 +242,12 @@ export default function PrivacyPolicy() {
             Call summary emails are kept as part of providing the service and
             for a reasonable period afterward, for example to handle billing
             or service questions. You may ask us to delete call summaries we
-            hold (see Section 8).
+            hold (see Section 9).
           </p>
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">7. Security</h2>
+          <h2 className="text-xl font-bold text-white">8. Security</h2>
           <p className="mt-3 leading-relaxed text-slate-300">
             We use reasonable technical and organizational measures to protect
             information. No system is completely secure, and we cannot guarantee
@@ -218,7 +257,7 @@ export default function PrivacyPolicy() {
 
         <section className="mt-10">
           <h2 className="text-xl font-bold text-white">
-            8. Your choices and rights
+            9. Your choices and rights
           </h2>
           <p className="mt-3 leading-relaxed text-slate-300">
             You may ask us to access, correct, or delete your information by
@@ -228,7 +267,7 @@ export default function PrivacyPolicy() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">9. Children</h2>
+          <h2 className="text-xl font-bold text-white">10. Children</h2>
           <p className="mt-3 leading-relaxed text-slate-300">
             PennForge is a business service and is not directed at children
             under 13. We do not knowingly collect information from children
@@ -238,7 +277,7 @@ export default function PrivacyPolicy() {
 
         <section className="mt-10">
           <h2 className="text-xl font-bold text-white">
-            10. Changes to this policy
+            11. Changes to this policy
           </h2>
           <p className="mt-3 leading-relaxed text-slate-300">
             We may update this policy from time to time. The updated version
