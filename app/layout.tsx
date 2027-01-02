@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Structured data: Organization + Product/Offers + FAQPage.
+ * Structured data: Organization + Service/Offers + FAQPage.
  * No review/aggregate-rating schema - PennForge is pre-launch and we do
  * not invent ratings, reviews, or customer counts.
  */
@@ -77,9 +77,17 @@ function JsonLd() {
         ],
       },
       {
-        "@type": "Product",
+        "@type": "Service",
         name: "PennForge — Lucy AI Phone Receptionist",
         description,
+        provider: {
+          "@type": "Organization",
+          name: brand.name,
+          url: seo.canonicalUrl,
+        },
+        serviceType:
+          "AI phone receptionist for contractors and home services",
+        areaServed: "Pennsylvania",
         brand: { "@type": "Brand", name: brand.name },
         offers: [
           {
