@@ -106,7 +106,7 @@ export function Pricing() {
           <p className="leading-relaxed text-slate-300">
             Every plan: Lucy answers 24/7, takes the message, emails you a
             summary after every call, and transfers the urgent calls you
-            define during setup. 500 AI minutes a month included; extra
+            define during setup. 1,000 AI minutes a month included; extra
             minutes $0.20 each, billed monthly. Setup in 2–3 business days
             once onboarding and payment are complete.
           </p>

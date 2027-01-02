@@ -89,7 +89,7 @@ function JsonLd() {
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://www.pennforge.app/onboarding?plan=monthly",
-            description: `$${pricing.monthlyPrice}/month + $${pricing.setupFee} one-time onboarding. ${pricing.includedMinutes} AI minutes included; $${pricing.overageRate.toFixed(2)}/min overage.`,
+            description: `$${pricing.monthlyPrice}/month + $${pricing.setupFee} one-time onboarding. ${pricing.includedMinutes.toLocaleString("en-US")} AI minutes included; $${pricing.overageRate.toFixed(2)}/min overage.`,
           },
           {
             "@type": "Offer",
@@ -98,7 +98,7 @@ function JsonLd() {
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://www.pennforge.app/onboarding?plan=6-month",
-            description: `$1,074 prepaid for 6 months, onboarding waived. ${pricing.includedMinutes} AI minutes included per month; $${pricing.overageRate.toFixed(2)}/min overage.`,
+            description: `$1,074 prepaid for 6 months, onboarding waived. ${pricing.includedMinutes.toLocaleString("en-US")} AI minutes included per month; $${pricing.overageRate.toFixed(2)}/min overage.`,
           },
           {
             "@type": "Offer",
@@ -107,7 +107,7 @@ function JsonLd() {
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://www.pennforge.app/onboarding?plan=yearly",
-            description: `$1,990 prepaid for 12 months, onboarding waived. ${pricing.includedMinutes} AI minutes included per month; $${pricing.overageRate.toFixed(2)}/min overage.`,
+            description: `$1,990 prepaid for 12 months, onboarding waived. ${pricing.includedMinutes.toLocaleString("en-US")} AI minutes included per month; $${pricing.overageRate.toFixed(2)}/min overage.`,
           },
         ],
       },

@@ -77,7 +77,7 @@ export default function TermsOfService() {
               Onboarding fee waived.
             </li>
             <li>
-              <strong className="text-slate-200">Included minutes:</strong> 500 AI
+              <strong className="text-slate-200">Included minutes:</strong> 1,000 AI
               call minutes per month on every plan; unused minutes do not roll over
             </li>
             <li>

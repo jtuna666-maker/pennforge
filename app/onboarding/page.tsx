@@ -281,7 +281,7 @@ function OnboardingForm() {
           received and processed.
         </p>
         <p className="mt-4 text-sm text-slate-400">
-          Every plan includes 500 AI minutes a month; extra minutes are
+          Every plan includes 1,000 AI minutes a month; extra minutes are
           $0.20 each, billed monthly. Prepaid plans are non-refundable once
           setup is complete and calls have started, and renew at the same
           price — cancel before renewal and service runs to the end of your
@@ -336,7 +336,7 @@ function OnboardingForm() {
           <strong>Price:</strong> Monthly $199/month + $99 one-time
           onboarding, month-to-month, cancel with 30 days&apos; notice — or
           prepay and save: 6 months $1,074, 1 year $1,990 (2 months free),
-          onboarding waived on prepaid. Every plan: 500 AI minutes included,
+          onboarding waived on prepaid. Every plan: 1,000 AI minutes included,
           $0.20/minute overage billed monthly. Prepaid plans renew at the
           same price; cancel before renewal and service runs to the end of
           your term. Prepaid fees are non-refundable once setup is complete
@@ -667,7 +667,7 @@ function OnboardingForm() {
             <span>
               I understand the plan I picked above (Monthly $199/month + $99
               onboarding, or prepaid 6-Month $1,074 / Yearly $1,990 with
-              onboarding waived), 500 minutes included, extra minutes
+              onboarding waived), 1,000 minutes included, extra minutes
               $0.20 each billed monthly, and prepaid renews at the same price
               and is non-refundable once setup is complete and calls have
               started. {REFUND_SENTENCE}

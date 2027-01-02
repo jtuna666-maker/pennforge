@@ -241,7 +241,7 @@ export const pricing = {
   monthlyPrice: 199,
   setupFee: 99,
   overageRate: 0.2,
-  includedMinutes: 500,
+  includedMinutes: 1000,
   plans: [
     {
       name: "Monthly",
@@ -283,7 +283,7 @@ export const pricing = {
   includes: [
     "Lucy, your AI receptionist, answers your calls",
     "24/7 availability",
-    "500 AI call minutes per month",
+    "1,000 AI call minutes per month",
     "Lucy learns your services, area, and hours",
     "Takes the caller’s name, number, and what they need",
     "Urgent calls can be transferred to you or your team",
@@ -352,7 +352,7 @@ export const faqs = [
     a: "Yes. You choose the greeting wording and the answers to your common questions. The voice itself stays the same and does not sound like you; only the words she says are customized for your business.",
   },
   {
-    q: "What happens if I exceed 500 minutes?",
+    q: "What happens if I exceed 1,000 minutes?",
     a: "Additional AI minutes are billed at $0.20 per minute, monthly, on every plan. Your invoice shows the overage minutes, and you can email Jesse any time to ask where you stand. Unused minutes don’t roll over.",
   },
   {
@@ -369,7 +369,7 @@ export const faqs = [
   },
   {
     q: "What counts as an AI minute?",
-    a: "Time Lucy spends on a call with your caller, totaled monthly; 500 minutes are included on every plan.",
+    a: "Time Lucy spends on a call with your caller, totaled monthly; 1,000 minutes are included on every plan.",
   },
   {
     q: "What about emergencies?",
